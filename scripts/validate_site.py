@@ -250,7 +250,9 @@ def check_remote(url):
     try:
         response = urlopen(request, timeout=15)
     except HTTPError as error:
-        if url == APPROVED_CONTACTS["LinkedIn"] and error.code in {401, 403, 429, 999}:
+        linkedin_blocked = url == APPROVED_CONTACTS["LinkedIn"] and error.code in {401, 403, 429, 999}
+        cake_blocked = url == APPROVED_CONTACTS["Cake"] and error.code == 403
+        if linkedin_blocked or cake_blocked:
             return f"NOT EVALUATED: {url} rejected automated verification (HTTP {error.code})"
         raise
     with response:
