@@ -1,0 +1,48 @@
+# Content inventory
+
+Public evidence was inspected during the rebuild and the owner-approved archive update on 2026-12-06. The archive describes documented implementations and experiments. Project maturity remains unassessed. Project tests were not rerun for this portfolio.
+
+## Owner-approved professional content
+
+The brief establishes identity, positioning and three anonymous role stages. It authorizes release preparation from 60 to 5 minutes (91.7%), deployment execution from 180 to 30 minutes (83.3%), and eight developed and deployed ETL and crawling systems. These owner-provided figures have no approved public source artifact. The calculation is (before − after) / before. No operational scope, guarantee, organization or baseline method is inferred. The owner also approved the public platforms listed below. Education remains omitted.
+
+## Public identity and contact channels
+
+| Item | Source and verification (2026-12-06, Asia/Taipei) |
+| --- | --- |
+| Avatar and favicon | [GitHub profile](https://github.com/Junwu0615) and [public API](https://api.github.com/users/Junwu0615) identify account Junwu0615 and its avatar at user ID 74244029. The [96-pixel PNG](https://avatars.githubusercontent.com/u/74244029?s=96) returned HTTP 200 and is stored at site/assets/images/github-avatar.png with SHA-256 d2e8dbb2aec575872660959bc4f6c2db3ebe7bcc775c23a363b76e9675b6e3cf. The same unmodified PNG serves both uses from the site origin. The owner's [published site](https://junwu0615.github.io/) returned HTTP 200 during reference review. |
+| GitHub | [Junwu0615 public profile](https://github.com/Junwu0615). The profile and API match the supplied handle. |
+| LinkedIn | [Owner-confirmed URL](https://www.linkedin.com/in/pc-wu-16a1602a7/). The unauthenticated request returned HTTP 999. Independent identity verification is NOT EVALUATED. |
+| Cake | [Owner-confirmed profile](https://www.cake.me/me/Ping-Chun-Wu) returned HTTP 200 and publicly identifies PC Wu. |
+
+The GitHub public social accounts endpoint returned an empty list and provided no corroboration for LinkedIn or Cake. The latest owner-approved layout places GitHub in the hero and LinkedIn and Cake in the contact footer.
+
+## Featured engineering projects
+
+| Project | Source and wording boundary |
+| --- | --- |
+| Platform Genesis | [README](https://github.com/Junwu0615/Platform-Genesis/blob/41ed0065ca1c873a8e0e865190640cf1e09e0657/README.md) documents the independent platform and links delivery, observability and governance evidence. [PED-08 Tier 1](https://github.com/Junwu0615/Platform-Genesis/blob/41ed0065ca1c873a8e0e865190640cf1e09e0657/docs/K8s-Resiliency-Availability-Validation.md) records single-replica Pod deletion in a homelab, 5 seconds to readiness and a pass threshold below 5 minutes. The pinned SHA identifies the report. The execution SHA is unstated for the selected scenario. The observation is limited to this run and does not establish an availability guarantee. |
+| AI-Driven SDLC | [README](https://github.com/Junwu0615/AI-Driven-SDLC/blob/8df8be4889ca20ae0d8a8789a478ce0b8e201273/README.md) describes its ReleaseFlow reference implementation. [AC-08 demo](https://github.com/Junwu0615/AI-Driven-SDLC/blob/a0432560bb92846ccc6758dcde1a68c2639d51c3/docs/demo/README.md#iv-scenario-02--rejection--terminal-state-protection) records local execution at ec5c191 using SDK 10.0.404. Resubmitting a Rejected release must return 409 with invalid_state and a subsequent retrieval must preserve the snapshot and reason. The project reports those observations. The selected demo covers the local business HTTP workflow, with the independent review separately describing the internal repository boundary. |
+
+## Archive
+
+| Current repository and reviewed README | Published scope |
+| --- | --- |
+| [Airflow-E2E-DevEnv](https://github.com/Junwu0615/Airflow-E2E-DevEnv/blob/8680f15d4b0ea36697289edf9b9d187328565235/README.md) | Airflow and Docker dev environment, sample DAG workflow. Historical alias Airflow-End-To-End-Dev resolves to the current repository. The owner placed it in Infrastructure & DevOps. |
+| [Docker-Registry-Server](https://github.com/Junwu0615/Docker-Registry-Server/blob/83f2d02f83d7861b81e084c3cdc98342d8b6e001/README.md) | Registry setup and push/pull documentation. |
+| [One-Click-Database-Deployment](https://github.com/Junwu0615/One-Click-Database-Deployment/blob/880063be25adf64113a106d68d7704d95ad485fb/README.md) | Container-based relational and NoSQL database recipes and volume backups, filed under Infrastructure & DevOps. |
+| [RESTful-API-FastAPI](https://github.com/Junwu0615/RESTful-API-FastAPI/blob/4127e87df1611f250fa4265de410113ffe8147d9/README.md) | Example CRUD, SQLite, Swagger and container instructions. |
+| [RAG-With-LangChain-And-FAISS](https://github.com/Junwu0615/RAG-With-LangChain-And-FAISS/blob/208659f9bf5846b0ad6890cb3320f55cf4006e3d/README.md) | Documented RAG examples and vector retrieval. |
+| [LCII-Rec-Model](https://github.com/Junwu0615/LCII-Rec-Model/blob/829068ec13553980920227ef031d8fefd7f941e1/README.md) | Recommendation experiment, preprocessing and reproduction commands. |
+| [My-Win-Apps](https://github.com/Junwu0615/My-Win-Apps/blob/5bd483816a3cf3661c6b838f519c9bd2d3e031c4/README.md) | Windows workstation setup automation and security configuration guides. |
+| [NVDA-Price-Stock-Prediction](https://github.com/Junwu0615/NVDA-Price-Stock-Prediction/blob/cda0b4bd8d7630debc7ae329db4396c9a7f3e7d6/README.md) | Experimental closing-price estimation. Predictive performance is unverified. |
+| [PC-Bot-With-GenAI](https://github.com/Junwu0615/PC-Bot-With-GenAI/blob/2b52a27d05c9227fdee383dbfbbf923a0c4c2931/README.md) | LINE bot integration with generative AI services and documented container deployment. |
+| [CAED](https://github.com/Junwu0615/CAED/blob/21ee6d64411672981c64ff362c44ab087563309d/README.md) | Job-listing collection with Airflow, PostgreSQL and ELK. |
+| [Database-Template](https://github.com/Junwu0615/Database-Template/blob/3e078380d5c9d65511cecb3e4849620a34fe9cab/README.md) | ORM-style Python template for SQL Server models and operations. |
+| [Forex-Get-Quotes](https://github.com/Junwu0615/Forex-Get-Quotes/blob/41e067be68172aa99df31e542b8476042a7c65fb/README.md) | Scheduled foreign exchange quote collection packaged for Docker. |
+| [Using-Streamlit-Create-Dashboard](https://github.com/Junwu0615/Using-Streamlit-Create-Dashboard/blob/c9b6cc64b5f2de306a3701d57a45534a2bd6bbc2/README.md) | Interactive dashboard example using Streamlit and Plotly. |
+| [Crawler-Keywords-And-Use-LineBot](https://github.com/Junwu0615/Crawler-Keywords-And-Use-LineBot/blob/c2ff16865a828caba7882a1fbc0ea847dc2ea9a7/README.md) | Documented PTT keyword search through a LINE bot. Planned features are outside the card scope. |
+| [Downloads-YouTube-To-MP3-4](https://github.com/Junwu0615/Downloads-YouTube-To-MP3-4/blob/15b5a4e52c6061a89912bbdc36af2b6a2d81f1d9/README.md) | Documented Python command-line utility for YouTube audio or video. Availability and format output were not tested. |
+| [LeetCode-Record-Sharing-Method](https://github.com/Junwu0615/LeetCode-Record-Sharing-Method/blob/35a948bc3a7d88cfde8cb297bf807ed26ed56543/README.md) | LeetCode activity collection and GIF generation using Pillow. |
+
+The owner removed Ansible-Deploy-To-Edge from the archive. The archive uses one card per canonical repository. [Historical list](https://github.com/Junwu0615/Junwu0615/blob/main/history/v2025.md) · [Current repositories](https://github.com/Junwu0615?tab=repositories)

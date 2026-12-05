@@ -1,0 +1,28 @@
+name: Portfolio validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feat/portfolio-rebuild]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build and validate
+        run: |
+          bash scripts/build-pages.sh
+          bash scripts/validate-site.sh
+      - name: Verify reproducible output
+        run: |
+          find dist -type f -print0 | sort -z | xargs -0 sha256sum > "$RUNNER_TEMP/site.sha256"
+          bash scripts/build-pages.sh
+          sha256sum --check "$RUNNER_TEMP/site.sha256"

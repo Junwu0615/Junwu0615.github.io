@@ -1,0 +1,93 @@
+# Validation and review
+
+Validation date: 2026-12-06 (Asia/Taipei). Local working tree on feat/portfolio-rebuild based on 0d66f486a6c280fd0ff1f812ca920be9bcbf62b4. Both main and origin/main resolved to that SHA. The validation scope is the proposed working tree and generated site.
+
+## Validation records
+
+Each row records the failure scenario, objective, scope, situation, action, metrics, pass criteria, evidence, observation, risk assessment, result, limitation, and validation disposition.
+
+| Failure Scenario | Objective and Scope | Situation and Action | Metrics and Pass Criteria | Evidence and Observation | Risk Assessment and Limitation | Result and Validation |
+| --- | --- | --- | --- | --- | --- | --- |
+| Incomplete or variable public artifact | Build both HTML routes and only their required assets | Run bash scripts/build-pages.sh, move the first dist out of the output path, rebuild, compare file SHA-256 hashes | Four files, identical outputs on both runs | All hashes matched. English HTML 15,497 bytes, Chinese HTML 15,038 bytes, CSS 9,331 bytes and JS 938 bytes. | Hosting response time and layout shift depend on the client and host. Lighthouse was NOT EVALUATED. | PASS |
+| Broken routes, anchors, assets or unequal locale content | Check generated HTML and browser HTTP serving | Run bash scripts/validate-site.sh --links and load both routes via Python loopback HTTP | EN and ZH routes and correct canonical, alternate, switch and resource paths. Both include two projects, six domains, three role stages, seven archive cards and equivalent outcomes. | Static parity, anchors and local files passed. Both routes and both local assets returned HTTP 200 in browser tests. | Copy equivalence was also reviewed manually. Technical categories were translated with shared IDs and destinations. | PASS |
+| Stale external evidence or links | Check source, project sites, evidence URLs and archive revisions | Run bash scripts/validate-site.sh --links and check pinned archive README URLs over HTTPS | 15 portfolio destinations return HTTP 200 and the linked AC-08 fragment resolves. Seven pinned archive READMEs are retrievable. | All destinations and pinned READMEs passed. Compare the [content inventory](content-inventory.md). | Future availability and external claims can change. The external projects' validation runs were NOT EVALUATED independently. | PASS |
+| Mobile overflow, inert keyboard controls or unusable fallback | Review responsive behavior and key flows on both routes | Chrome Headless Shell 158.0.8127.107 through DevTools Protocol. Set viewport widths, send keyboard input, block the site's JS and inspect desktop and mobile captures. | At widths 320, 375, 768 and 1440px no horizontal overflow. Tab reaches a visible skip link; Enter moves focus to main, activates filters and changes locale. Without JS seven cards remain. | All eight viewport cases passed. Backend and data categories showed one and two cards, respectively. Filter status updated and focus moved between native buttons. Traditional Chinese rendering was reviewed with the host's Microsoft JhengHei fonts made available to the test browser. | Other engines, physical mobile devices, and assistive-technology announcements were NOT EVALUATED. | PASS |
+| Low contrast or malformed accessible structure | Check rendered text colors, semantic markup and automated WCAG rules | Run automated structure checks, browser computed contrast checks and axe-core 4.14.1 with WCAG A/AA tags through WCAG 2.2 at 375 and 1440px | No violations in selected axe rules. At least 4.5:1 for measured text pairs. Manually check axe's unresolved items. | Zero axe violations and 27 passing rules at each locale/width pair. Minimum measured text contrast was 6.06:1. Axe marked two decorative arrows incomplete. Their computed color pairs yield 11.40:1 and 6.06:1. | Full WCAG 2.2 AA conformance and screen reader behavior are NOT EVALUATED. | PASS for tested scope |
+| Private content, external runtime calls or legacy dependencies | Review release files and current repository source | Run local validator, inspect both rendered locales and inspect the cleanup inventory | No credential pattern findings, no private contact or network identifiers in the generated artifact, and only the allowlisted local assets are eligible for publication. | Four allowlisted artifacts, local CSS/JS only, no copied résumé, named employer or named customer in the pages. Current additions were checked against source evidence. | Pattern scanning is partial by nature. Past history, local Git configuration and linked sites are outside the artifact scan. The owner-provided outcomes have no approved public corroboration. | PASS for tested scope |
+| Wrong branch or unauthorized Git changes | Confirm baseline and scope against Git | Review git status --short, git diff --check, current tracked delta, untracked file contents, and HEAD/main/origin/main comparison | Feature branch from current fetched main. Main unchanged, additions and deletions limited to portfolio scope, index clear. | 13 expected deletions, one retained file updated, 21 new files. Ignored IDE files were left in place. | The previously configured local origin contained a credential. It was not used to fetch. That local credential requires owner rotation. | PASS for rebuild scope |
+| Accidental publication or non-reproducible rollback | Inspect workflow authorization and exact revision mechanics | Run actionlint 1.7.12 and Bash syntax checks, inspect the authenticated Pages API response and documented rollback | CI has read-only permissions. Explicit manual input, ancestry check, exact SHA checkout, validation and environment-scoped deploy. | Both workflow definitions pass actionlint. GitHub reported legacy main-root publishing. The README places owner-authorized source migration before merge and documents compatible-SHA and legacy rollback paths. | Live Actions behavior, environment authorization, migration and rollback execution are NOT EVALUATED. | PASS for static workflow review. Owner gate PLANNED. |
+
+## Traceability
+
+| Requirement | Acceptance | Implementation | Evidence |
+| --- | --- | --- | --- |
+| R-01 | AC-01 | site/page.html, site/content.json, scripts/build_site.py | Route, metadata and parity checks, browser locale navigation |
+| R-02 | AC-02 | site/content.json, docs/content-inventory.md | 15 link checks, both project evidence sources |
+| R-02 | AC-03 | site/content.json, site/assets/js/site.js | Seven pinned READMEs, filter and no-JS checks |
+| R-03 | AC-04 | site/content.json, docs/content-governance.md | Locale parity, approved values and bilingual review |
+| R-04 | AC-05 | site/page.html, site/assets/css/site.css, site/assets/js/site.js | Eight viewport cases, keyboard checks, contrast and axe |
+| R-05 | AC-06 | scripts/build-pages.sh, scripts/build_site.py, scripts/validate_site.py | Clean build hash comparison and asset/anchor/resource checks |
+| R-05 | AC-07 | scripts/validate_site.py, docs/cleanup-report.md | Privacy review, current tree scan and artifact inventory |
+| R-06 | AC-08 | docs/cleanup-report.md, README.md | Fetch baseline, branch and index checks, verified diff scope |
+| R-06 | AC-09 | .github/workflows/ci.yml, .github/workflows/pages.yml, README.md | Workflow lint, authenticated Pages mode inspection and rollback review |
+
+## Quality review disposition
+
+- Corrected the archive link for the renamed Airflow repository. The seven public descriptions stay within the corresponding README evidence.
+- Separated the Platform Genesis document revision from its unstated execution revision. The ReleaseFlow evidence preserves the local demo execution SHA, HTTP status and unchanged state criteria.
+- Added distinct accessible names for repeated project link labels and visually reviewed Traditional Chinese with a compatible system font. The test browser and accessibility tools are local QA only.
+- Confirmed release and deployment metrics remain in the anonymous professional section. Education and additional contact links are deferred.
+- The remaining publication, full accessibility and performance decisions belong to owner acceptance. No workflow run, configuration change or deployment occurred.
+
+## UI enhancement validation
+
+Validated on 2026-12-06 (Asia/Taipei). Scope is the unstaged UI enhancement on feat/portfolio-rebuild. HEAD was already the owner-requested baseline commit 691d9168df0ef8f6a36211058149ec5c4c7fc6fd with subject `feat(portfolio): establish bilingual engineering portfolio baseline`. The initial WSL working tree and index were clean. The parent, main and origin/main resolved to 0d66f486a6c280fd0ff1f812ca920be9bcbf62b4. Baseline build, existing validator and diff checks passed. The existing commit contains a personal mail-provider address in author and committer metadata. Git metadata privacy is FAIL for a candidate intended for publication. The local origin credential is outside the release artifact and was not used. The baseline and repository configuration were retained.
+
+### Browser matrix
+
+Chrome Headless Shell 159.0.8154.6 via Playwright 1.65.3, served over loopback HTTP. Each case checked width, sticky position, all six navigation targets, back-to-top, reduced-motion mode, keyboard skip and focus, theme actions and persistence across reload and both language switches, asset loading, three approved contact destinations, archive counts, text contrast and same-origin requests. Viewport height was 760 pixels except at 1440 pixels, where it was 900.
+
+| Locale and theme | 320 px | 375 px | 768 px | 1440 px | Minimum measured text contrast |
+| --- | --- | --- | --- | --- | --- |
+| EN Light | PASS | PASS | PASS | PASS | 6.06:1 |
+| EN Dark | PASS | PASS | PASS | PASS | 8.80:1 |
+| ZH Light | PASS | PASS | PASS | PASS | 6.06:1 |
+| ZH Dark | PASS | PASS | PASS | PASS | 8.80:1 |
+
+Sixteen full-page PNGs, eight viewport previews, browser output and artifact SHA-256 hashes are in the local `portfolio-ui-evidence.zip` review bundle. Desktop EN Light and mobile ZH Dark previews were visually inspected. At 375 and 1440 pixels, axe-core 4.10.3 returned zero violations and 29 passing rules in each of eight locale/theme cases using WCAG 2.0–2.2 A/AA tags. It marked two decorative contrast items incomplete. Direct computed checks of those arrows measured 11.40:1 and 6.06:1 in Light, and 9.75:1 and 9.81:1 in Dark. Full WCAG conformance, screen reader use, physical mobile devices and other browser engines are NOT EVALUATED.
+
+### Enhancement traceability
+
+| Requirement | Acceptance | Result and evidence |
+| --- | --- | --- |
+| UI-01 | AC-01, AC-02, AC-03 | PASS. Header stays at viewport top and all six targets are visible below it. Default smooth scrolling and reduced-motion fallback confirmed. Keyboard skip moves focus to main. Static deep links work at 320 and 1440 pixels in both locales with scripting disabled. |
+| UI-02 | AC-04 | PASS. Only the wordmark shows the name. Baseline comparison confirmed the headline, introduction, calls to action, title, and SEO metadata. |
+| UI-03 | AC-05, AC-06 | PASS. The public GitHub PNG loads beside the wordmark and resolves as the favicon on both routes. Source and generated bytes match. The PNG contains only IHDR, IDAT and IEND chunks. See the [content inventory](content-inventory.md#public-identity-and-contact-channels). |
+| UI-04 | AC-07 | PASS for the bilingual authored block and exact owner-approved links. GitHub and Cake profile destinations verified. LinkedIn independent verification is NOT EVALUATED because the anonymous request returned HTTP 999. GitHub lists no public social accounts for corroboration. |
+| UI-05 | AC-08, AC-09, AC-13 | PASS for the tested viewports. Light preserves the baseline palette and layout outside the requested header, hero and contact changes. Dark tokens cover all sections and passed the browser contrast checks above. |
+| UI-05 | AC-10, AC-11, AC-12 | PASS. Light is the default. Dark survived reload and locale navigation. Both locale actions exposed accessible names and visible keyboard focus. With blocked storage, switching worked for the current page and reload returned to Light. |
+| Shared | AC-14 | PASS. Keyboard-activated backend and data filters show one and two cards, respectively. All seven cards return when clearing the filter or disabling JavaScript. Existing content, archive destinations and quantitative evidence matched the baseline. |
+| Shared | AC-15 | PASS. CSP matched the baseline, local artifact allowlist passed, and tested pages issued no external runtime requests. Both generated routes passed the personal-data scan and contain only the owner-approved contact channels. |
+| Shared | AC-16 | PASS. `bash scripts/build-pages.sh` and `bash scripts/validate-site.sh` passed. A second build in a clean source copy produced the same six artifact hashes. The optional external check passed for 16 destinations and reported LinkedIn as NOT EVALUATED. |
+| Shared | AC-17 | PASS. Baseline SHA, main and origin/main remained at the recorded revisions. The enhancement is unstaged and uncommitted. The historical 001 specifications and publication workflow files match HEAD. Owner review is PLANNED. |
+
+
+## Engineering archive update validation
+
+Validated on 2026-12-06 (Asia/Taipei) for the uncommitted archive update on feat/portfolio-rebuild at ff5d908bed34d1fe07c8374f7cdfc2a0459ea550. Scope includes the shared archive catalog, domain labels and evidence records. Other fields in the bilingual content model matched HEAD.
+
+| Traceability | Check | Evidence |
+| --- | --- | --- |
+| R-02 / AC-03, UI-01 / AC-02, shared / AC-14 | PASS | 16 distinct cards. All seven domain filters returned the expected counts in both locales. Security 1, Machine Learning 2, AI / LLM 2, Infrastructure & DevOps 3, Backend 4, Data Visualization 1, Web Crawler 3. Keyboard activation, selected state and result count were checked. All 16 cards remained visible with scripting disabled. |
+| R-02 / AC-03, R-05 / AC-07 | PASS | Reviewed ten new README sources and the two already listed repositories that moved categories. Airflow-End-To-End-Dev resolved to Airflow-E2E-DevEnv. Airflow and One-Click-Database-Deployment each appeared once in Infrastructure & DevOps. Ansible-Deploy-To-Edge was absent in both locales. See the [content inventory](content-inventory.md#archive). Project execution and maturity are NOT EVALUATED. |
+| R-04 / AC-05, UI-05 / AC-13 | PASS | Chromium 159.0.8154.6 showed no horizontal overflow in 16 cases across EN and ZH, Light and Dark, and 320, 375, 768 and 1440 pixels. No-JavaScript fallback passed at 320 pixels in both locales. |
+| R-05 / AC-06, shared / AC-15–16 | PASS | Build and validator passed. All 16 archive destinations and nine other outbound destinations passed the optional HTTPS check. LinkedIn again returned HTTP 999 and remains NOT EVALUATED. |
+
+
+## Owner identity and contact layout follow-up
+
+Validated on 2026-12-06 (Asia/Taipei). Scope is the uncommitted validator and evidence update on feat/portfolio-rebuild at f91d2902d8b47933d4af927092b98944dbe622c5. The owner confirmed the latest layout with PC in the wordmark, GitHub in the hero, and LinkedIn and Cake in the contact footer.
+
+- PASS for AC-04. Both routes pass the identity check using parsed body text and the wordmark label. A duplicate standalone PC in a temporary generated artifact was rejected.
+- PASS for AC-07 in the owner-confirmed layout. An extra GitHub link inserted in the footer of a temporary artifact was rejected even though GitHub remained an approved outbound destination.
+- PASS for AC-16. Build and site validation passed. The optional link check passed for 25 destinations. LinkedIn returned HTTP 999 and is NOT EVALUATED for external reachability.
