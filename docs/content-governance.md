@@ -1,0 +1,9 @@
+# Content governance
+
+1. Record the claim, evidence, revision, scope and limitations in the content inventory.
+2. Use the approved brief for anonymous professional facts and project-owned public artifacts for independent work. Treat historical content as discovery only.
+3. Inspect both locale strings for equivalence and redact employer and customer names, internal environments, private identifiers and all private contact details. Do not copy résumé files or contents. Confirm any new contact channel or educational disclosure with the owner.
+4. Recheck every project URL and relevant evidence. Use neutral language for provisional work and record unresolved claims without publishing them.
+5. Run build, privacy and parity checks. Review the complete artifact, working-tree additions and deletions, and owner acceptance before sending anything externally.
+
+The current-tree scan cannot attest to earlier Git history, third-party destinations or future edits. Manual review remains necessary.

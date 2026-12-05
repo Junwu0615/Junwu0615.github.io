@@ -1,0 +1,534 @@
+{
+  "labels": {
+    "en": {
+      "title": "PC (Junwu0615) — Platform Engineering & Software Delivery",
+      "description": "The engineering portfolio of PC (Junwu0615), covering platform engineering, infrastructure, and software delivery.",
+      "skip": "Skip to content",
+      "nav": "Main navigation",
+      "language": "Language",
+      "featured": "Featured projects",
+      "capabilities": "Capabilities",
+      "experience": "Experience",
+      "philosophy": "Philosophy",
+      "archive": "Archive",
+      "contact": "Contact",
+      "identity": "PC",
+      "headline": "Platform Engineering & Software Delivery",
+      "intro": "I build reproducible infrastructure and software delivery workflows. My work spans automation, data platform operations, and independent engineering projects that make reliability and delivery decisions visible.",
+      "explore": "Explore featured projects",
+      "diagram": "Engineering focus",
+      "platform": "Platform engineering",
+      "delivery": "Software delivery",
+      "platformSteps": [
+        "Infrastructure",
+        "GitOps",
+        "Reliability"
+      ],
+      "deliverySteps": [
+        "Specification",
+        "Verification",
+        "Approval"
+      ],
+      "featuredIntro": "Two independent projects exploring how platforms operate and how software changes earn approval.",
+      "challenge": "Challenge",
+      "approach": "Approach",
+      "evidence": "Selected evidence",
+      "evidenceLink": "Read the validation record",
+      "website": "Project website",
+      "source": "GitHub source",
+      "outcomes": "Selected professional outcomes",
+      "minutes": "min",
+      "fromTo": "to",
+      "reduction": "reduction",
+      "experienceIntro": "Three stages of professional engineering work.",
+      "capabilitiesTitle": "Engineering capabilities",
+      "philosophyTitle": "Engineering through evolution, not accumulation.",
+      "principles": "I favor declarative configuration and small, reproducible changes that keep systems maintainable. I test reliability against explicit scenarios, record trade-offs, and keep approval with the people accountable for the outcome.",
+      "archiveTitle": "Selected engineering archive",
+      "archiveIntro": "Independent implementations and experiments across infrastructure, backend, data, and applied AI.",
+      "filter": "Filter archive by domain",
+      "result": "{count} projects shown",
+      "contactIntro": "Explore my public engineering work and connect with me on these professional platforms.",
+      "themeToDark": "Switch to dark theme",
+      "themeToLight": "Switch to light theme",
+      "back": "Back to top"
+    },
+    "zh-TW": {
+      "title": "PC (Junwu0615) — 平台工程與軟體交付",
+      "description": "PC (Junwu0615) 的工程作品集，涵蓋平台工程、基礎設施與軟體交付。",
+      "skip": "跳至主要內容",
+      "nav": "主要導覽",
+      "language": "語言",
+      "featured": "主打專案",
+      "capabilities": "工程能力",
+      "experience": "專業經歷",
+      "philosophy": "工程理念",
+      "archive": "專案選集",
+      "contact": "聯絡",
+      "identity": "PC",
+      "headline": "平台工程與軟體交付",
+      "intro": "我打造可重現的基礎設施與軟體交付流程。我的工作涵蓋自動化、資料平台維運，以及驗證可靠性、留下交付決策依據的獨立工程專案。",
+      "explore": "探索主打專案",
+      "diagram": "工程重點",
+      "platform": "平台工程",
+      "delivery": "軟體交付",
+      "platformSteps": [
+        "基礎設施",
+        "GitOps",
+        "可靠性"
+      ],
+      "deliverySteps": [
+        "規格",
+        "驗證",
+        "核准"
+      ],
+      "featuredIntro": "兩個獨立專案，分別探討平台如何運作，以及軟體變更如何透過驗證與審查取得核准。",
+      "challenge": "工程挑戰",
+      "approach": "技術做法",
+      "evidence": "驗證實證",
+      "evidenceLink": "查看驗證紀錄",
+      "website": "專案網站",
+      "source": "GitHub 原始碼",
+      "outcomes": "專業工作成果",
+      "minutes": "分鐘",
+      "fromTo": "降至",
+      "reduction": "縮短",
+      "experienceIntro": "三個階段的專業工程經歷。",
+      "capabilitiesTitle": "工程能力",
+      "philosophyTitle": "以持續演進推進工程，避免複雜度堆疊。",
+      "principles": "我偏好宣告式設定與小幅、可重現的變更，讓系統易於維護。我以明確情境驗證可靠性，記錄工程取捨，並由對結果負責的人保留核准權。",
+      "archiveTitle": "歷年工程專案選集",
+      "archiveIntro": "涵蓋基礎設施、後端、資料工程和應用 AI 的獨立實作與實驗。",
+      "filter": "依工程領域篩選專案",
+      "result": "顯示 {count} 個專案",
+      "contactIntro": "歡迎透過以下專業平台瀏覽我的公開工程成果，或與我聯絡。",
+      "themeToDark": "切換至深色主題",
+      "themeToLight": "切換至淺色主題",
+      "back": "回到頁首"
+    }
+  },
+  "contacts": {
+    "GitHub": "https://github.com/Junwu0615",
+    "LinkedIn": "https://www.linkedin.com/in/pc-wu-16a1602a7/",
+    "Cake": "https://www.cake.me/me/Ping-Chun-Wu"
+  },
+  "featured": [
+    {
+      "id": "platform-genesis",
+      "name": "Platform Genesis",
+      "site": "https://junwu0615.github.io/Platform-Genesis/",
+      "repo": "https://github.com/Junwu0615/Platform-Genesis",
+      "evidenceUrl": "https://github.com/Junwu0615/Platform-Genesis/blob/41ed0065ca1c873a8e0e865190640cf1e09e0657/docs/K8s-Resiliency-Availability-Validation.md",
+      "kind": {
+        "en": "Independent cloud-native platform",
+        "zh-TW": "獨立雲原生平台"
+      },
+      "challenge": {
+        "en": "Build repeatable infrastructure and validate recovery behavior in a self-managed platform.",
+        "zh-TW": "在自行維運的平台上建立可重現的基礎設施，並驗證故障復原行為。"
+      },
+      "approach": {
+        "en": "Uses highly available K3s, Terraform and Ansible for infrastructure, Argo CD for GitOps delivery, and observability to investigate platform behavior.",
+        "zh-TW": "以高可用 K3s、Terraform 與 Ansible 管理基礎設施，透過 Argo CD 進行 GitOps 交付，並以可觀測性工具檢視平台行為。"
+      },
+      "evidence": {
+        "en": "PED-08 records 5 seconds to readiness after a single-replica Pod was deleted in a homelab test. The pass threshold was under 5 minutes. The report is pinned to 41ed006; it does not identify the test execution SHA.",
+        "zh-TW": "PED-08 紀錄單副本 Pod 在自架實驗環境中遭刪除後，於 5 秒恢復就緒，通過門檻為低於 5 分鐘。報告固定於 41ed006，未記載執行測試的提交 SHA。"
+      },
+      "skills": {
+        "en": [
+          "Kubernetes HA",
+          "Infrastructure as code",
+          "GitOps governance",
+          "Observability",
+          "Reliability validation"
+        ],
+        "zh-TW": [
+          "Kubernetes 高可用",
+          "基礎設施即程式碼",
+          "GitOps 治理",
+          "可觀測性",
+          "可靠性驗證"
+        ]
+      }
+    },
+    {
+      "id": "ai-driven-sdlc",
+      "name": "AI-Driven SDLC",
+      "site": "https://junwu0615.github.io/AI-Driven-SDLC/",
+      "localizedSite": {
+        "zh-TW": "https://junwu0615.github.io/AI-Driven-SDLC/zh-TW/"
+      },
+      "repo": "https://github.com/Junwu0615/AI-Driven-SDLC",
+      "evidenceUrl": "https://github.com/Junwu0615/AI-Driven-SDLC/blob/a0432560bb92846ccc6758dcde1a68c2639d51c3/docs/demo/README.md#iv-scenario-02--rejection--terminal-state-protection",
+      "kind": {
+        "en": "Independent software delivery study",
+        "zh-TW": "獨立軟體交付研究"
+      },
+      "challenge": {
+        "en": "Trace a release approval rule from a human decision through agent implementation, review and verification.",
+        "zh-TW": "追蹤一條發布審批規則，從人工決策一路連結到代理實作、審查與驗證。"
+      },
+      "approach": {
+        "en": "Uses ReleaseFlow, a local ASP.NET Core reference application, to connect SDD, DDD, TDD, bounded coding agents and automated quality gates.",
+        "zh-TW": "以在本機執行的 ASP.NET Core 參考應用程式 ReleaseFlow，串接規格驅動開發、領域驅動設計、測試驅動開發、具明確權限邊界的程式代理與自動化品質關卡。"
+      },
+      "evidence": {
+        "en": "At ec5c191, the owner’s local AC-08 demo returned HTTP 409 invalid_state when resubmitting a rejected release. A follow-up GET retained the same snapshot and rejection reason, meeting the pass criteria for this transition.",
+        "zh-TW": "在 ec5c191 的本機 AC-08 展示中，業主重新送審已拒絕的發布時，收到 HTTP 409 與 invalid_state。後續 GET 回傳原有快照及拒絕理由，符合該狀態轉換的通過條件。"
+      },
+      "skills": {
+        "en": [
+          "SDD · DDD · TDD",
+          "Agentic coding",
+          "Human governance",
+          "Evidence-based delivery"
+        ],
+        "zh-TW": [
+          "SDD · DDD · TDD",
+          "代理式開發",
+          "人工治理",
+          "實證導向交付"
+        ]
+      }
+    }
+  ],
+  "capabilities": [
+    {
+      "name": {
+        "en": "Platform architecture",
+        "zh-TW": "平台架構"
+      },
+      "description": {
+        "en": "Define platform boundaries, Kubernetes topology, and operating responsibilities.",
+        "zh-TW": "界定平台邊界、Kubernetes 拓撲與維運責任。"
+      }
+    },
+    {
+      "name": {
+        "en": "Infrastructure engineering",
+        "zh-TW": "基礎設施工程"
+      },
+      "description": {
+        "en": "Use declarative provisioning and configuration to make environments reproducible.",
+        "zh-TW": "以宣告式佈建與組態管理，讓環境可重現。"
+      }
+    },
+    {
+      "name": {
+        "en": "DevOps & software delivery",
+        "zh-TW": "DevOps 與軟體交付"
+      },
+      "description": {
+        "en": "Build repeatable CI/CD and GitOps workflows with review and rollback points.",
+        "zh-TW": "建立可重複執行的 CI/CD 與 GitOps 流程，保留審查與復原節點。"
+      }
+    },
+    {
+      "name": {
+        "en": "Observability & reliability",
+        "zh-TW": "可觀測性與可靠性"
+      },
+      "description": {
+        "en": "Use telemetry and scoped recovery scenarios to assess platform behavior.",
+        "zh-TW": "運用遙測資料及明確界定的復原情境，評估平台行為。"
+      }
+    },
+    {
+      "name": {
+        "en": "Data platform engineering",
+        "zh-TW": "資料平台工程"
+      },
+      "description": {
+        "en": "Automate data workflows and support their day-to-day operation.",
+        "zh-TW": "自動化資料工作流程，並支援日常維運。"
+      }
+    },
+    {
+      "name": {
+        "en": "Software engineering & governance",
+        "zh-TW": "軟體工程與治理"
+      },
+      "description": {
+        "en": "Translate rules into specifications, tests, and evidence for human review.",
+        "zh-TW": "把業務規則轉化為規格、測試與實證，供人工審查。"
+      }
+    }
+  ],
+  "experience": [
+    {
+      "name": {
+        "en": "Data automation & operational reliability",
+        "zh-TW": "資料自動化與維運可靠性"
+      },
+      "description": {
+        "en": "Developed automated ETL and web crawling systems to support recurring data operations.",
+        "zh-TW": "開發自動化 ETL 與網頁爬取系統，支援例行資料作業。"
+      }
+    },
+    {
+      "name": {
+        "en": "Full-stack development & CI/CD",
+        "zh-TW": "全端開發與 CI/CD"
+      },
+      "description": {
+        "en": "Worked across application development, infrastructure automation and delivery workflows.",
+        "zh-TW": "參與應用程式開發、基礎設施自動化與交付流程。"
+      }
+    },
+    {
+      "name": {
+        "en": "Enterprise data platform operations",
+        "zh-TW": "企業資料平台維運"
+      },
+      "description": {
+        "en": "Supported platform operations, standardized workflows and automated engineering tasks.",
+        "zh-TW": "支援平台維運、推動流程標準化，並將工程作業自動化。"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "release-prep",
+      "before": 60,
+      "after": 5,
+      "name": {
+        "en": "Release preparation",
+        "zh-TW": "發布準備"
+      }
+    },
+    {
+      "id": "deployment",
+      "before": 180,
+      "after": 30,
+      "name": {
+        "en": "Deployment execution",
+        "zh-TW": "部署執行"
+      }
+    },
+    {
+      "id": "data-systems",
+      "count": 8,
+      "name": {
+        "en": "Automated ETL and crawling systems",
+        "zh-TW": "自動化 ETL 與網頁爬取系統"
+      },
+      "note": {
+        "en": "Developed and deployed",
+        "zh-TW": "完成開發與部署"
+      }
+    }
+  ],
+  "categories": {
+    "all": {
+      "en": "All projects",
+      "zh-TW": "全部專案"
+    },
+    "infrastructure": {
+      "en": "Infrastructure & DevOps",
+      "zh-TW": "基礎設施與 DevOps"
+    },
+    "security": {
+      "en": "Security",
+      "zh-TW": "資訊安全"
+    },
+    "ai": {
+      "en": "AI / LLM",
+      "zh-TW": "AI / 大型語言模型"
+    },
+    "ml": {
+      "en": "Machine learning",
+      "zh-TW": "機器學習"
+    },
+    "backend": {
+      "en": "Backend",
+      "zh-TW": "後端工程"
+    },
+    "crawler": {
+      "en": "Web Crawler",
+      "zh-TW": "網頁爬蟲"
+    },
+    "visualization": {
+      "en": "Data Visualization",
+      "zh-TW": "資料視覺化"
+    }
+  },
+  "archive": [
+    {
+      "name": "Airflow-E2E-DevEnv",
+      "category": "infrastructure",
+      "stack": "Airflow · Docker · Python",
+      "description": {
+        "en": "An Airflow development environment with example DAGs and a documented workflow for testing and deploying them.",
+        "zh-TW": "Airflow 開發環境，包含 DAG 範例及測試與部署流程文件。"
+      },
+      "url": "https://github.com/Junwu0615/Airflow-E2E-DevEnv",
+      "revision": "8680f15d4b0ea36697289edf9b9d187328565235"
+    },
+    {
+      "name": "Docker-Registry-Server",
+      "category": "infrastructure",
+      "stack": "Docker Registry",
+      "description": {
+        "en": "A self-hosted container registry setup with example image push and pull checks.",
+        "zh-TW": "自架容器映像檔登錄服務，附推送與拉取映像檔的驗證範例。"
+      },
+      "url": "https://github.com/Junwu0615/Docker-Registry-Server",
+      "revision": "83f2d02f83d7861b81e084c3cdc98342d8b6e001"
+    },
+    {
+      "name": "One-Click-Database-Deployment",
+      "category": "infrastructure",
+      "stack": "Docker · RDBMS · NoSQL",
+      "description": {
+        "en": "Database container deployment recipes with volume backup instructions.",
+        "zh-TW": "資料庫容器部署範例，包含資料磁碟區的備份說明。"
+      },
+      "url": "https://github.com/Junwu0615/One-Click-Database-Deployment",
+      "revision": "880063be25adf64113a106d68d7704d95ad485fb"
+    },
+    {
+      "name": "PC-Bot-With-GenAI",
+      "category": "ai",
+      "stack": "Python · LINE Bot · LLM APIs · Docker",
+      "description": {
+        "en": "A LINE bot that connects generative AI services to chat workflows, with documented container deployment.",
+        "zh-TW": "將生成式 AI 服務整合至對話流程的 LINE 機器人，附容器部署文件。"
+      },
+      "url": "https://github.com/Junwu0615/PC-Bot-With-GenAI",
+      "revision": "2b52a27d05c9227fdee383dbfbbf923a0c4c2931"
+    },
+    {
+      "name": "RAG-With-LangChain-And-FAISS",
+      "category": "ai",
+      "stack": "LangChain · FAISS",
+      "description": {
+        "en": "Retrieval-augmented generation examples using LangChain and FAISS vector search.",
+        "zh-TW": "結合 LangChain 與 FAISS 向量搜尋的檢索增強生成範例。"
+      },
+      "url": "https://github.com/Junwu0615/RAG-With-LangChain-And-FAISS",
+      "revision": "208659f9bf5846b0ad6890cb3320f55cf4006e3d"
+    },
+    {
+      "name": "LCII-Rec-Model",
+      "category": "ml",
+      "stack": "Python · Recommender systems",
+      "description": {
+        "en": "A recommendation model experiment with dataset preprocessing and experiment commands.",
+        "zh-TW": "推薦模型實驗，提供資料集前處理與實驗執行方式。"
+      },
+      "url": "https://github.com/Junwu0615/LCII-Rec-Model",
+      "revision": "829068ec13553980920227ef031d8fefd7f941e1"
+    },
+    {
+      "name": "My-Win-Apps",
+      "category": "security",
+      "stack": "PowerShell · Windows",
+      "description": {
+        "en": "A Windows workstation setup framework with automation scripts and security configuration guides.",
+        "zh-TW": "Windows 工作站設定框架，提供自動化腳本與安全設定指南。"
+      },
+      "url": "https://github.com/Junwu0615/My-Win-Apps",
+      "revision": "5bd483816a3cf3661c6b838f519c9bd2d3e031c4"
+    },
+    {
+      "name": "NVDA-Price-Stock-Prediction",
+      "category": "ml",
+      "stack": "Python · Keras · TensorFlow",
+      "description": {
+        "en": "A machine learning experiment that estimates NVIDIA stock closing prices from historical trading data.",
+        "zh-TW": "使用歷史交易資料估計 NVIDIA 股票收盤價的機器學習實驗。"
+      },
+      "url": "https://github.com/Junwu0615/NVDA-Price-Stock-Prediction",
+      "revision": "cda0b4bd8d7630debc7ae329db4396c9a7f3e7d6"
+    },
+    {
+      "name": "CAED",
+      "category": "backend",
+      "stack": "Airflow · PostgreSQL · ELK · Docker",
+      "description": {
+        "en": "A containerized workflow for collecting job listings, with Airflow orchestration, PostgreSQL storage and ELK logging.",
+        "zh-TW": "以容器執行的職缺資料蒐集流程，使用 Airflow 編排、PostgreSQL 儲存與 ELK 日誌。"
+      },
+      "url": "https://github.com/Junwu0615/CAED",
+      "revision": "21ee6d64411672981c64ff362c44ab087563309d"
+    },
+    {
+      "name": "Database-Template",
+      "category": "backend",
+      "stack": "Python · SQL Server",
+      "description": {
+        "en": "An ORM-style Python template for organizing SQL Server table models and database operations.",
+        "zh-TW": "以 ORM 風格組織 SQL Server 資料表模型與資料庫操作的 Python 範本。"
+      },
+      "url": "https://github.com/Junwu0615/Database-Template",
+      "revision": "3e078380d5c9d65511cecb3e4849620a34fe9cab"
+    },
+    {
+      "name": "Forex-Get-Quotes",
+      "category": "backend",
+      "stack": "Python · Docker · Scheduling",
+      "description": {
+        "en": "A containerized Python service that collects foreign exchange quotes on a schedule.",
+        "zh-TW": "以容器執行的 Python 服務，依排程蒐集外匯報價。"
+      },
+      "url": "https://github.com/Junwu0615/Forex-Get-Quotes",
+      "revision": "41e067be68172aa99df31e542b8476042a7c65fb"
+    },
+    {
+      "name": "RESTful-API-FastAPI",
+      "category": "backend",
+      "stack": "FastAPI · SQLite",
+      "description": {
+        "en": "A containerizable FastAPI CRUD example with SQLite storage and Swagger documentation.",
+        "zh-TW": "使用 SQLite 儲存資料的 FastAPI CRUD 範例，提供 Swagger 文件與容器化方式。"
+      },
+      "url": "https://github.com/Junwu0615/RESTful-API-FastAPI",
+      "revision": "4127e87df1611f250fa4265de410113ffe8147d9"
+    },
+    {
+      "name": "Using-Streamlit-Create-Dashboard",
+      "category": "visualization",
+      "stack": "Streamlit · Plotly · Python",
+      "description": {
+        "en": "A Python dashboard example with interactive charts built using Streamlit and Plotly.",
+        "zh-TW": "使用 Streamlit 與 Plotly 製作互動圖表的 Python 儀表板範例。"
+      },
+      "url": "https://github.com/Junwu0615/Using-Streamlit-Create-Dashboard",
+      "revision": "c9b6cc64b5f2de306a3701d57a45534a2bd6bbc2"
+    },
+    {
+      "name": "Crawler-Keywords-And-Use-LineBot",
+      "category": "crawler",
+      "stack": "Python · LINE Bot · Web scraping",
+      "description": {
+        "en": "A LINE bot prototype that searches PTT posts by keyword and returns matching results in chat.",
+        "zh-TW": "透過關鍵字搜尋 PTT 文章，並在聊天室回傳搜尋結果的 LINE 機器人原型。"
+      },
+      "url": "https://github.com/Junwu0615/Crawler-Keywords-And-Use-LineBot",
+      "revision": "c2ff16865a828caba7882a1fbc0ea847dc2ea9a7"
+    },
+    {
+      "name": "Downloads-YouTube-To-MP3-4",
+      "category": "crawler",
+      "stack": "Python · Pytube",
+      "description": {
+        "en": "A Python command-line example for saving YouTube audio or video in MP3 or MP4 format.",
+        "zh-TW": "可將 YouTube 音訊或影片儲存為 MP3 或 MP4 格式的 Python 命令列範例。"
+      },
+      "url": "https://github.com/Junwu0615/Downloads-YouTube-To-MP3-4",
+      "revision": "15b5a4e52c6061a89912bbdc36af2b6a2d81f1d9"
+    },
+    {
+      "name": "LeetCode-Record-Sharing-Method",
+      "category": "crawler",
+      "stack": "Python · Pillow · LeetCode",
+      "description": {
+        "en": "A Python utility that collects LeetCode activity and renders a shareable GIF using Pillow.",
+        "zh-TW": "蒐集 LeetCode 練習紀錄，並使用 Pillow 產生可分享 GIF 的 Python 工具。"
+      },
+      "url": "https://github.com/Junwu0615/LeetCode-Record-Sharing-Method",
+      "revision": "35a948bc3a7d88cfde8cb297bf807ed26ed56543"
+    }
+  ]
+}
