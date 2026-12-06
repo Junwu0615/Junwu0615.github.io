@@ -37,9 +37,8 @@ FEATURED_EVIDENCE = {
     ),
 }
 ARCHIVE_PREVIEW = [
-    "Airflow-E2E-DevEnv", "Docker-Registry-Server", "One-Click-Database-Deployment",
-    "RESTful-API-FastAPI", "Database-Template", "PC-Bot-With-GenAI",
-    "RAG-With-LangChain-And-FAISS", "My-Win-Apps",
+    "Airflow-E2E-DevEnv", "PC-Bot-With-GenAI", "My-Win-Apps", "Database-Template",
+    "Forex-Get-Quotes",
 ]
 SECRET = re.compile(
     r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
@@ -286,7 +285,8 @@ def check_polish(page, text, data, locale):
     require(data["archivePreview"] == ARCHIVE_PREVIEW and len(data["archive"]) == len(cards) == 16 and
             [unescape(name) for name in names] == expected_names and
             page.values("article", "data-category") == [archive[name] for name in expected_names] and
-            ["data-archive-priority" in card for card in cards] == [True] * 8 + [False] * 8 and
+            ["data-archive-priority" in card for card in cards] ==
+            [name in ARCHIVE_PREVIEW for name in expected_names] and
             all("hidden" not in card for card in cards), f"Incorrect archive preview or fallback in {locale}")
     disclosure = page.matching("button", **{"class": "archive-disclosure"})
     labels = data["labels"][locale]
