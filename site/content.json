@@ -32,7 +32,6 @@
       "featuredIntro": "Two independent projects exploring how platforms operate and how software changes earn approval.",
       "challenge": "Challenge",
       "approach": "Approach",
-      "evidence": "Selected evidence",
       "evidenceLink": "View Validation Record",
       "website": "Explore Project",
       "source": "GitHub source",
@@ -50,6 +49,8 @@
       "archiveTitle": "Selected engineering archive",
       "archiveIntro": "Independent implementations and experiments across infrastructure, backend, data, and applied AI.",
       "filter": "Filter archive by domain",
+      "archiveExpand": "View All 16 Projects",
+      "archiveCollapse": "Show Fewer Projects",
       "result": "{count} projects shown",
       "contactIntro": "Connect with me on these professional platforms.",
       "themeToDark": "Switch to dark theme",
@@ -90,7 +91,6 @@
       "featuredIntro": "兩個獨立專案，分別探討平台如何運作，以及軟體變更如何透過驗證與審查取得核准。",
       "challenge": "工程挑戰",
       "approach": "技術做法",
-      "evidence": "驗證實證",
       "evidenceLink": "查看驗證紀錄",
       "website": "探索專案網站",
       "source": "GitHub 原始碼",
@@ -108,6 +108,8 @@
       "archiveTitle": "歷年工程專案選集",
       "archiveIntro": "涵蓋基礎設施、後端、資料工程和應用 AI 的獨立實作與實驗。",
       "filter": "依工程領域篩選專案",
+      "archiveExpand": "查看全部 16 個專案",
+      "archiveCollapse": "收合專案",
       "result": "顯示 {count} 個專案",
       "contactIntro": "歡迎透過以下專業平台與我聯絡。",
       "themeToDark": "切換至深色主題",
@@ -128,7 +130,7 @@
       "name": "Platform Genesis",
       "site": "https://junwu0615.github.io/Platform-Genesis/",
       "repo": "https://github.com/Junwu0615/Platform-Genesis",
-      "evidenceUrl": "https://github.com/Junwu0615/Platform-Genesis/blob/41ed0065ca1c873a8e0e865190640cf1e09e0657/docs/K8s-Resiliency-Availability-Validation.md",
+      "evidenceUrl": "https://github.com/Junwu0615/Platform-Genesis/blob/41ed0065ca1c873a8e0e865190640cf1e09e0657/docs/K8s-Resiliency-Availability-Validation.md#tier-6--control-plane-ha",
       "kind": {
         "en": "Independent cloud-native platform",
         "zh-TW": "獨立雲原生平台"
@@ -142,8 +144,18 @@
         "zh-TW": "以高可用 K3s、Terraform 與 Ansible 管理基礎設施，透過 Argo CD 進行 GitOps 交付，並以可觀測性工具檢視平台行為。"
       },
       "evidence": {
-        "en": "PED-08 records 5 seconds to readiness after a single-replica Pod was deleted in a homelab test. The pass threshold was under 5 minutes. The report is pinned to 41ed006; it does not identify the test execution SHA.",
-        "zh-TW": "PED-08 紀錄單副本 Pod 在自架實驗環境中遭刪除後，於 5 秒恢復就緒，通過門檻為低於 5 分鐘。報告固定於 41ed006，未記載執行測試的提交 SHA。"
+        "metric": {
+          "en": "5 seconds",
+          "zh-TW": "5 秒"
+        },
+        "title": {
+          "en": "Control-plane leader re-election",
+          "zh-TW": "控制平面重新選主"
+        },
+        "description": {
+          "en": "In a self-hosted, three-node K3s HA environment, a healthy node took over the leader lease within 5 seconds after a simulated leader failure. Monitoring showed no interruption on the Kubernetes API access path during the test.",
+          "zh-TW": "在自架的三節點 K3s 高可用環境中，模擬現任主控節點故障。另一台健康節點在 5 秒內接手領導者租約，測試期間也未觀察到 Kubernetes API 連線中斷。"
+        }
       },
       "skills": {
         "en": [
@@ -170,7 +182,7 @@
         "zh-TW": "https://junwu0615.github.io/AI-Driven-SDLC/zh-TW/"
       },
       "repo": "https://github.com/Junwu0615/AI-Driven-SDLC",
-      "evidenceUrl": "https://github.com/Junwu0615/AI-Driven-SDLC/blob/a0432560bb92846ccc6758dcde1a68c2639d51c3/docs/demo/README.md#iv-scenario-02--rejection--terminal-state-protection",
+      "evidenceUrl": "https://github.com/Junwu0615/AI-Driven-SDLC/blob/a0432560bb92846ccc6758dcde1a68c2639d51c3/docs/demo/README.md#v-scenario-03--concurrent-decisions",
       "kind": {
         "en": "Independent software delivery study",
         "zh-TW": "獨立軟體交付研究"
@@ -184,8 +196,18 @@
         "zh-TW": "以在本機執行的 ASP.NET Core 參考應用程式 ReleaseFlow，串接規格驅動開發、領域驅動設計、測試驅動開發、具明確權限邊界的程式代理與自動化品質關卡。"
       },
       "evidence": {
-        "en": "At ec5c191, the owner’s local AC-08 demo returned HTTP 409 invalid_state when resubmitting a rejected release. A follow-up GET retained the same snapshot and rejection reason, meeting the pass criteria for this transition.",
-        "zh-TW": "在 ec5c191 的本機 AC-08 展示中，業主重新送審已拒絕的發布時，收到 HTTP 409 與 invalid_state。後續 GET 回傳原有快照及拒絕理由，符合該狀態轉換的通過條件。"
+        "metric": {
+          "en": "1 success / 1 conflict",
+          "zh-TW": "1 成功 / 1 衝突"
+        },
+        "title": {
+          "en": "Consistent competing decisions",
+          "zh-TW": "並行審批決策一致性"
+        },
+        "description": {
+          "en": "Approval and rejection were submitted for the same release. The observed run accepted one decision and rejected the other with HTTP 409, leaving the final state consistent with the successful decision.",
+          "zh-TW": "針對同一筆發布，同時送出核准與拒絕請求。實測只有一個決策成功，另一個收到 HTTP 409 衝突回應；最終狀態與成功的決策保持一致。"
+        }
       },
       "skills": {
         "en": [
@@ -549,6 +571,13 @@
       "zh-TW": "資料視覺化"
     }
   },
+  "archivePreview": [
+    "Airflow-E2E-DevEnv",
+    "PC-Bot-With-GenAI",
+    "My-Win-Apps",
+    "Database-Template",
+    "Forex-Get-Quotes"
+  ],
   "archive": [
     {
       "name": "Airflow-E2E-DevEnv",

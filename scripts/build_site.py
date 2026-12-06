@@ -31,7 +31,8 @@ def render_project(project, labels, locale, translate):
     project_id = escape(project["id"])
     website = project.get("localizedSite", {}).get(locale, project["site"])
     skills = "".join(f"<li>{escape(skill)}</li>" for skill in project["skills"][locale])
-    evidence = project_link(project["evidenceUrl"], labels["evidenceLink"], name)
+    evidence = project["evidence"]
+    evidence_link = project_link(project["evidenceUrl"], labels["evidenceLink"], name)
     website_link = project_link(website, labels["website"], name, "button primary")
     source_link = project_link(project["repo"], labels["projectRepository"], name, "button secondary")
     return f"""
@@ -44,10 +45,13 @@ def render_project(project, labels, locale, translate):
             <dl>
               <div><dt>{labels["challenge"]}</dt><dd>{translate(project["challenge"])}</dd></div>
               <div><dt>{labels["approach"]}</dt><dd>{translate(project["approach"])}</dd></div>
-              <div class="evidence"><dt>{labels["evidence"]}</dt>
-                <dd>{translate(project["evidence"])}<br>{evidence}</dd>
-              </div>
             </dl>
+            <div class="evidence">
+              <p class="evidence-metric">{translate(evidence["metric"])}</p>
+              <h4>{translate(evidence["title"])}</h4>
+              <p class="evidence-description">{translate(evidence["description"])}</p>
+              {evidence_link}
+            </div>
             <ul class="tags" role="list">{skills}</ul>
           </div>
           <div class="project-links">{website_link}{source_link}</div>
@@ -56,7 +60,11 @@ def render_project(project, labels, locale, translate):
 
 def render_capability(item, labels, translate):
     stack = "".join(f"<li>{escape(tag)}</li>" for tag in item["stack"])
-    practices = "".join(f"<li>{escape(tag)}</li>" for tag in item["practices"])
+    separator = '<span aria-hidden="true">&nbsp;·</span>'
+    practices = " ".join(
+        f"<li>{escape(practice)}{separator if index < len(item['practices']) - 1 else ''}</li>"
+        for index, practice in enumerate(item["practices"])
+    )
     return f"""
         <article class="capability">
           <h3>{translate(item["name"])}</h3>
@@ -65,7 +73,7 @@ def render_capability(item, labels, translate):
             <dt>{labels["capabilityStack"]}</dt>
             <dd><ul class="tags capability-stack" role="list">{stack}</ul></dd>
             <dt>{labels["engineeringPractices"]}</dt>
-            <dd><ul class="tags capability-practices" role="list">{practices}</ul></dd>
+            <dd><ul class="capability-practices" role="list">{practices}</ul></dd>
           </dl>
         </article>"""
 
@@ -101,12 +109,12 @@ def render_metric(metric, labels, locale, translate):
               </li>"""
 
 
-def render_archive(project, labels, translate):
+def render_archive(project, labels, translate, priority):
     category = escape(project["category"])
     name = escape(project["name"])
     source = project_link(project["url"], labels["source"], name)
     return f"""
-        <article class="archive-card" data-category="{category}">
+        <article class="archive-card" data-category="{category}"{' data-archive-priority' if priority else ''}>
           <h3>{name}</h3>
           <p class="stack">{escape(project["stack"])}</p>
           <p>{translate(project["description"])}</p>
@@ -156,6 +164,15 @@ def render_page(template, data, locale):
         '<span aria-hidden="true">↗</span></a></li>'
         for platform, url in data["contacts"].items() if platform != "GitHub"
     )
+    archive = {project["name"]: project for project in data["archive"]}
+    preview = data["archivePreview"]
+    archive_cards = [
+        render_archive(archive[name], labels, translate, priority=True) for name in preview
+    ]
+    archive_cards.extend(
+        render_archive(project, labels, translate, priority=False)
+        for name, project in archive.items() if name not in preview
+    )
     return template.substitute(
         **labels,
         lang=locale,
@@ -171,7 +188,7 @@ def render_page(template, data, locale):
         experience_items="\n".join(experience),
         metric_items="".join(render_metric(item, labels, locale, translate) for item in data["metrics"]),
         category_buttons="".join(buttons),
-        archive_cards="".join(render_archive(item, labels, translate) for item in data["archive"]),
+        archive_cards="".join(archive_cards),
     )
 
 
