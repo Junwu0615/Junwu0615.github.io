@@ -9,3 +9,9 @@
 | Check existing flows, reproducibility and Git scope | AC-14–17 | Build, artifacts, archive and tree review |
 
 See [enhancement validation and traceability](../../docs/validation-report.md#ui-enhancement-validation).
+
+## Closure
+
+All implementation and validation tasks are complete for the recorded scope. AC-01 through AC-17 are mapped in the enhancement traceability table. The sticky header, identity and local theme behavior carry forward. The later archive and presentation iterations update their respective sections.
+
+The owner accepted the current integrated site on 2026-12-06. No separate historical approval of this iteration is asserted. Independent LinkedIn verification, physical devices, screen reader behavior and full WCAG conformance remain NOT EVALUATED. [Current validation](../../docs/validation-report.md#final-release-candidate-validation).

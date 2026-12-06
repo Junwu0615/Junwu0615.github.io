@@ -6,6 +6,20 @@ Public evidence was inspected during the rebuild and the owner-approved archive 
 
 The brief establishes identity, positioning and three anonymous role stages. It authorizes release preparation from 60 to 5 minutes (91.7%), deployment execution from 180 to 30 minutes (83.3%), and eight developed and deployed ETL and crawling systems. These owner-provided figures have no approved public source artifact. The calculation is (before − after) / before. No operational scope, guarantee, organization or baseline method is inferred. The owner also approved the public platforms listed below. Education remains omitted.
 
+### Professional experience enhancement (2026-12-06, Asia/Taipei)
+
+The owner’s Professional Experience & Outcomes Enhancement brief is the source for the three titles, contributions and stacks in [the bilingual content model](../site/content.json), and for the two added outcomes. See the [iteration requirements](../specs/003-professional-experience/requirements.md) and [validation](validation-report.md#professional-experience-validation).
+
+| Claim | Approved public scope |
+| --- | --- |
+| Data Scientist | ETL and data acquisition with retries, structured logging, real-time alerting and failure recovery. Docker standardization for development and deployment. |
+| Full Stack Engineer | Led GitLab CI/CD and automated delivery adoption. Built real-time pipelines, dashboards and infrastructure management tooling. |
+| Data Platform Engineer | Redesigned processing with object storage and streaming. Contributed to lifecycle management, platform migration and idempotent development standards, and designed reusable automation components. |
+| TB-scale processing | Data volume scale for the object storage and streaming architecture. Measured performance and exact volume are outside the approved scope. |
+| 100+ enterprise DAG workflows | Lifecycle management and execution optimization scope. Individual authorship and exact counts are outside the approved scope. |
+
+The original delivery and automation figures remain owner-provided. Employer and client identities, internal identifiers and implementation details remain private.
+
 ## Public identity and contact channels
 
 | Item | Source and verification (2026-12-06, Asia/Taipei) |
@@ -21,8 +35,8 @@ The GitHub public social accounts endpoint returned an empty list and provided n
 
 | Project | Source and wording boundary |
 | --- | --- |
-| Platform Genesis | [README](https://github.com/Junwu0615/Platform-Genesis/blob/41ed0065ca1c873a8e0e865190640cf1e09e0657/README.md) documents the independent platform and links delivery, observability and governance evidence. [PED-08 Tier 1](https://github.com/Junwu0615/Platform-Genesis/blob/41ed0065ca1c873a8e0e865190640cf1e09e0657/docs/K8s-Resiliency-Availability-Validation.md) records single-replica Pod deletion in a homelab, 5 seconds to readiness and a pass threshold below 5 minutes. The pinned SHA identifies the report. The execution SHA is unstated for the selected scenario. The observation is limited to this run and does not establish an availability guarantee. |
-| AI-Driven SDLC | [README](https://github.com/Junwu0615/AI-Driven-SDLC/blob/8df8be4889ca20ae0d8a8789a478ce0b8e201273/README.md) describes its ReleaseFlow reference implementation. [AC-08 demo](https://github.com/Junwu0615/AI-Driven-SDLC/blob/a0432560bb92846ccc6758dcde1a68c2639d51c3/docs/demo/README.md#iv-scenario-02--rejection--terminal-state-protection) records local execution at ec5c191 using SDK 10.0.404. Resubmitting a Rejected release must return 409 with invalid_state and a subsequent retrieval must preserve the snapshot and reason. The project reports those observations. The selected demo covers the local business HTTP workflow, with the independent review separately describing the internal repository boundary. |
+| Platform Genesis | The [pinned README](https://github.com/Junwu0615/Platform-Genesis/blob/41ed0065ca1c873a8e0e865190640cf1e09e0657/README.md) documents the independent platform. In the [Tier 6 Leader Re-election scenario](https://github.com/Junwu0615/Platform-Genesis/blob/41ed0065ca1c873a8e0e865190640cf1e09e0657/docs/K8s-Resiliency-Availability-Validation.md#tier-6--control-plane-ha), the operator took a control-plane leader offline in a self-hosted three-control-plane-node K3s HA environment with embedded dqlite quorum and a Keepalived VIP. The component lease handoff took five seconds and the monitored API access path showed no interruption within the test window. The verdict was PASS. Total cluster recovery time and broader availability are outside the recorded observation. The pinned SHA identifies the report. |
+| AI-Driven SDLC | The [pinned README](https://github.com/Junwu0615/AI-Driven-SDLC/blob/8df8be4889ca20ae0d8a8789a478ce0b8e201273/README.md) describes ReleaseFlow. In the owner-observed [Scenario 03 demo](https://github.com/Junwu0615/AI-Driven-SDLC/blob/a0432560bb92846ccc6758dcde1a68c2639d51c3/docs/demo/README.md#v-scenario-03--concurrent-decisions), approval returned HTTP 200, rejection returned HTTP 409 with `invalid_state`, and the final GET returned HTTP 200 with the approved snapshot. All five recorded HTTP operations passed. The local demo used process-local in-memory storage. Server-side request overlap was unverified in the demo. The separate HTTP and repository concurrency tests referenced in Scenario 03 provide supporting evidence within that implementation's scope. |
 
 ## Archive
 
@@ -46,3 +60,18 @@ The GitHub public social accounts endpoint returned an empty list and provided n
 | [LeetCode-Record-Sharing-Method](https://github.com/Junwu0615/LeetCode-Record-Sharing-Method/blob/35a948bc3a7d88cfde8cb297bf807ed26ed56543/README.md) | LeetCode activity collection and GIF generation using Pillow. |
 
 The owner removed Ansible-Deploy-To-Edge from the archive. The archive uses one card per canonical repository. [Historical list](https://github.com/Junwu0615/Junwu0615/blob/main/history/v2025.md) · [Current repositories](https://github.com/Junwu0615?tab=repositories)
+
+## Engineering capability tags (2026-12-06, Asia/Taipei)
+
+The owner's Engineering Presentation Enhancement brief supplies the candidate terms. The cards use the same technical terms in both locales and cover professional work and documented independent implementations. The local professional reference is portfolio revision `39081ccbfb995a64c251abc6def56b0d195fe235`. The cited independent documents describe their own project scope. They do not establish employment use, proficiency or service guarantees.
+
+| Capability | Evidence and wording boundary |
+| --- | --- |
+| Platform Engineering | Platform Genesis [platform overview](https://github.com/Junwu0615/Platform-Genesis/blob/cea8c53427a159f68a71d00b4a4125a5dd8d530e/README.md) supports Kubernetes, K3s, Argo CD, scheduling, cluster operations, GitOps, automation, bootstrap and node lifecycle. [PED-12](https://github.com/Junwu0615/Platform-Genesis/blob/cea8c53427a159f68a71d00b4a4125a5dd8d530e/docs/GitOps-Deployment-Governance-Validation.md) documents Helm values, platform governance and the Argo CD ApplicationSet workflow. |
+| Infrastructure Engineering | Platform Genesis's overview and [operating model](https://github.com/Junwu0615/Platform-Genesis/blob/cea8c53427a159f68a71d00b4a4125a5dd8d530e/docs/End-to-End-DevOps-Operating-Model.md) support Terraform, Ansible, declarative infrastructure, environment standardization, configuration management and provisioning. The approved Data Platform Engineer scope supplies Linux and idempotent development standards for automation. |
+| DevOps & Delivery | The approved Full Stack Engineer scope covers GitLab CI/CD, Docker, integration and automated delivery. The approved release preparation outcome and AI-Driven SDLC [release workflow and CI evidence](https://github.com/Junwu0615/AI-Driven-SDLC/blob/8df8be4889ca20ae0d8a8789a478ce0b8e201273/README.md) support release management and GitHub Actions within their respective scopes. [Platform Genesis delivery baseline](https://github.com/Junwu0615/Platform-Genesis/blob/cea8c53427a159f68a71d00b4a4125a5dd8d530e/docs/Deployment-Delivery-Baseline.md) covers Git-based source control and GitOps delivery. The portfolio's [build script](../scripts/build-pages.sh) is a Bash implementation. |
+| Observability & Reliability | The Platform Genesis overview and [observability validation](https://github.com/Junwu0615/Platform-Genesis/blob/cea8c53427a159f68a71d00b4a4125a5dd8d530e/docs/Observability-Platform-Validation.md) cover Prometheus, Grafana, Loki, Tempo, monitoring, logging, tracing and incident response. PED-08 and PED-12 record scoped fault injection and recovery exercises in the independent platform. |
+| Data Platform | The approved professional stages support Apache Airflow, Oracle, Microsoft SQL Server (SQL Server), MinIO, DuckDB, ETL, data pipelines, workflow operation and streaming processing. The archived Airflow-E2E-DevEnv and CAED references above cover Airflow orchestration and PostgreSQL in independent work. |
+| Software Engineering | The approved stages cover Python, SQL and reusable automation components. The portfolio build and validation scripts and the archived Database-Template provide examples of reusable automation structure. Automation Frameworks describes that practice within these examples. The AI-Driven SDLC README links C#, ASP.NET Core and xUnit to the ReleaseFlow implementation and documents SDD, DDD, TDD and agentic coding in that independent project. |
+
+The featured project CTA destinations come from the existing content model. AI-Driven SDLC retains its Traditional Chinese website route. The current featured observations use the scenarios documented under [Featured engineering projects](#featured-engineering-projects).

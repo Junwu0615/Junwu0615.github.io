@@ -56,12 +56,12 @@
     <section class="section soft" id="capabilities" aria-labelledby="capabilities-title">
       <div class="shell">
         <h2 id="capabilities-title">$capabilitiesTitle</h2>
+        <p class="section-intro">$capabilitiesIntro</p>
         <div class="capability-grid">$capability_cards</div>
       </div>
     </section>
     <section class="section shell" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">$experience</h2>
-      <p class="section-intro">$experienceIntro</p>
+      <h2 id="experience-title">$experienceTitle</h2>
       <div class="experience-grid">
         <ol class="experience-list" role="list">$experience_items</ol>
         <div class="outcome-panel">
@@ -82,7 +82,10 @@
       <p class="section-intro">$archiveIntro</p>
       <div class="filter" data-filter role="group" aria-label="$filter" hidden>$category_buttons</div>
       <p class="results" data-archive-status data-message="$result" role="status"></p>
-      <div class="archive-grid">$archive_cards</div>
+      <button class="archive-disclosure" type="button" data-archive-disclosure
+        data-expand-label="$archiveExpand" data-collapse-label="$archiveCollapse"
+        aria-expanded="false" aria-controls="archive-projects" hidden>$archiveExpand</button>
+      <div class="archive-grid" id="archive-projects">$archive_cards</div>
     </section>
   </main>
   <footer class="footer" id="contact">

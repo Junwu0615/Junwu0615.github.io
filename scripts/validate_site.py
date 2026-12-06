@@ -5,6 +5,7 @@ import concurrent.futures
 import json
 import re
 import subprocess
+from html import unescape
 from html.parser import HTMLParser
 from urllib.error import HTTPError
 from pathlib import Path
@@ -23,6 +24,22 @@ APPROVED_CONTACTS = {
     "LinkedIn": "https://www.linkedin.com/in/pc-wu-16a1602a7/",
     "Cake": "https://www.cake.me/me/Ping-Chun-Wu",
 }
+FEATURED_EVIDENCE = {
+    "platform-genesis": (
+        "5 seconds", "5 秒",
+        "Platform-Genesis/blob/41ed0065ca1c873a8e0e865190640cf1e09e0657/"
+        "docs/K8s-Resiliency-Availability-Validation.md#tier-6--control-plane-ha",
+    ),
+    "ai-driven-sdlc": (
+        "1 success / 1 conflict", "1 成功 / 1 衝突",
+        "AI-Driven-SDLC/blob/a0432560bb92846ccc6758dcde1a68c2639d51c3/"
+        "docs/demo/README.md#v-scenario-03--concurrent-decisions",
+    ),
+}
+ARCHIVE_PREVIEW = [
+    "Airflow-E2E-DevEnv", "PC-Bot-With-GenAI", "My-Win-Apps", "Database-Template",
+    "Forex-Get-Quotes",
+]
 SECRET = re.compile(
     r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|"
     r"(?:AKIA|ASIA)[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|"
@@ -144,8 +161,9 @@ def check_page(page, locale, pages, site_files):
         require(not any(key.startswith("on") or key in {"style", "srcset", "target"} for key in attributes),
                 f"Unexpected attribute on {tag}")
         require(tag not in {"iframe", "object", "embed", "base", "audio", "video", "form"}, f"Unexpected {tag}")
-        for reference in attributes.get("aria-labelledby", "").split():
-            require(reference in anchors, f"Unknown accessible name reference: {reference}")
+        for attribute in ("aria-labelledby", "aria-controls"):
+            for reference in attributes.get(attribute, "").split():
+                require(reference in anchors, f"Unknown {attribute} reference: {reference}")
         if tag == "link" and attributes.get("rel") in {"canonical", "alternate"}:
             continue
         for key in ("href", "src"):
@@ -173,13 +191,24 @@ def check_content(pages, outbound, data):
     sites = {project["site"] for project in data["featured"]}
     repositories = {project["repo"] for project in data["featured"]}
     evidence = {project["evidenceUrl"] for project in data["featured"]}
+    require([project["id"] for project in data["featured"]] == list(FEATURED_EVIDENCE),
+            "Featured evidence projects differ from approved scope")
+    for project in data["featured"]:
+        english, chinese, path = FEATURED_EVIDENCE[project["id"]]
+        require(project["evidenceUrl"] == "https://github.com/Junwu0615/" + path and
+                project["evidence"]["metric"] == {"en": english, "zh-TW": chinese},
+                f"Incorrect validation metric or source for {project['id']}")
     archive_urls = {project["url"] for project in data["archive"]}
-    expected_metrics = [("release-prep", 60, 5), ("deployment", 180, 30), ("data-systems", 8, None)]
+    approved_scale = {"en": "TB-scale", "zh-TW": "TB 級"}
+    expected_metrics = [
+        ("release-prep", 60, 5), ("deployment", 180, 30), ("processing-scale", approved_scale, None),
+        ("enterprise-dags", "100+", None), ("data-systems", 8, None),
+    ]
     actual_metrics = [
-        (metric["id"], metric.get("before", metric.get("count")), metric.get("after"))
+        (metric["id"], metric.get("before", metric.get("count", metric.get("scale"))), metric.get("after"))
         for metric in data["metrics"]
     ]
-    require(actual_metrics == expected_metrics, "Professional outcomes differ from approved baseline")
+    require(actual_metrics == expected_metrics, "Professional outcomes differ from approved scope")
     en, zh = (pages[PAGES[code]] for code in ROUTES)
     require(en.tags and [(tag, a.get("id")) for tag, a in en.tags] ==
             [(tag, a.get("id")) for tag, a in zh.tags], "Locale structure differs")
@@ -191,15 +220,21 @@ def check_content(pages, outbound, data):
         require(outbound[locale] == localized_sites | shared_links,
                 f"Unexpected or missing outbound links in {locale}")
         page = pages[PAGES[locale]]
-        require(page.values("article", "data-category") == [item["category"] for item in data["archive"]],
-                f"Archive categories differ in {locale}")
         require(page.values("button", "data-filter-value") == list(data["categories"]), "Archive filters differ")
         require(page.values("li", "data-metric") == [item[0] for item in expected_metrics], "Missing outcome")
         require(len(page.matching("article", **{"class": "capability"})) == 6, "Expected six capabilities")
         require(len(page.matching("ol", **{"class": "experience-list"})) == 1, "Missing experience list")
         text = (DIST / PAGES[locale]).read_text(encoding="utf-8")
-        require(len(page.matching("li", **{"class": "experience-stage"})) == 3,
-                "Expected three experience stages")
+        check_polish(page, text, data, locale)
+        stages = re.findall(r'<li class="experience-stage">(.*?)</ul>\s*</li>', text, re.S)
+        require(len(stages) == len(data["experience"]) == 3, "Expected three experience stages")
+        for stage, markup, stack_size in zip(data["experience"], stages, (6, 7, 7)):
+            blocks = [unescape(value) for value in re.findall(r'<(?:h3|p|li)[^>]*>([^<]+)<', markup)]
+            stack = stage["stack"][locale]
+            require(len(stack) == stack_size and blocks == [
+                stage["focus"][locale], stage["title"][locale], stage["contribution"][locale],
+                data["labels"][locale]["technicalStack"], *stack,
+            ], f"Experience fields differ in {locale}")
         identity = data["labels"][locale]["identity"]
         require("".join(page.wordmark_text).strip() == identity and page.body_text.count(identity) == 1,
                 "Expected one visible identity in the wordmark")
@@ -211,12 +246,55 @@ def check_content(pages, outbound, data):
                 "Missing localized theme action")
         minute = data["labels"][locale]["minutes"]
         direction = data["labels"][locale]["fromTo"]
-        for _, before, after in expected_metrics[:2]:
-            require(f"{before} {direction} {after} {minute}" in text, "Missing displayed minutes")
-        require(all(value in text for value in ("91.7%", "83.3%", '>8</div>')), "Missing displayed outcomes")
+        expected_values = [f"{before} {direction} {after} {minute}" for _, before, after in expected_metrics[:2]]
+        expected_values.extend((approved_scale[locale], "100+", "8"))
+        values = re.findall(r'<div class="metric-value">([^<]+)</div>', text)
+        require(values == expected_values, f"Displayed outcome values differ in {locale}")
+        notes = re.findall(r'<div class="metric-note">([^<]+)</div>', text)
+        require(len(notes) == len(expected_metrics) and "91.7%" in notes[0] and "83.3%" in notes[1] and
+                [unescape(note) for note in notes[2:]] == [metric["note"][locale] for metric in data["metrics"][2:]],
+                f"Displayed outcome notes differ in {locale}")
         require(re.search(r'>EN</a><span aria-hidden="true">/</span><a [^>]+>ZH</a>', text),
                 "Expected EN / ZH labels")
     return sites | set().union(*outbound.values())
+
+
+def check_polish(page, text, data, locale):
+    evidence_panels = re.findall(r'<div class="evidence">(.*?)</div>', text, re.S)
+    require(len(evidence_panels) == len(FEATURED_EVIDENCE), f"Missing evidence panels in {locale}")
+    for panel, project in zip(evidence_panels, data["featured"]):
+        fields = [unescape(value) for value in re.findall(r'<(?:p|h4)[^>]*>([^<]+)<', panel)]
+        require(fields == [project["evidence"][key][locale] for key in ("metric", "title", "description")] and
+                Page(panel).values("a", "href") == [project["evidenceUrl"]],
+                f"Incorrect rendered evidence for {project['id']} in {locale}")
+
+    for class_name, field in (("tags capability-stack", "stack"), ("capability-practices", "practices")):
+        lists = re.findall(rf'<ul class="{class_name}" role="list">(.*?)</ul>', text, re.S)
+        require(len(lists) == 6, f"Missing capability {field} lists")
+        for markup, capability in zip(lists, data["capabilities"]):
+            entries = [unescape(value) for value in re.findall(r"<li>([^<]+)", markup)]
+            require(entries == capability[field], f"Incorrect capability {field} entries")
+            if field == "practices":
+                require(markup.count('<span aria-hidden="true">&nbsp;·</span>') == len(entries) - 1,
+                        "Expected decorative separators between practices")
+
+    archive = {project["name"]: project["category"] for project in data["archive"]}
+    expected_names = ARCHIVE_PREVIEW + [name for name in archive if name not in ARCHIVE_PREVIEW]
+    names = re.findall(r'<article class="archive-card"[^>]*>\s*<h3>([^<]+)</h3>', text)
+    cards = page.matching("article", **{"class": "archive-card"})
+    require(data["archivePreview"] == ARCHIVE_PREVIEW and len(data["archive"]) == len(cards) == 16 and
+            [unescape(name) for name in names] == expected_names and
+            page.values("article", "data-category") == [archive[name] for name in expected_names] and
+            ["data-archive-priority" in card for card in cards] ==
+            [name in ARCHIVE_PREVIEW for name in expected_names] and
+            all("hidden" not in card for card in cards), f"Incorrect archive preview or fallback in {locale}")
+    disclosure = page.matching("button", **{"class": "archive-disclosure"})
+    labels = data["labels"][locale]
+    require(disclosure == [{
+        "class": "archive-disclosure", "type": "button", "data-archive-disclosure": None,
+        "data-expand-label": labels["archiveExpand"], "data-collapse-label": labels["archiveCollapse"],
+        "aria-expanded": "false", "aria-controls": "archive-projects", "hidden": None,
+    }], f"Missing localized archive disclosure in {locale}")
 
 
 def check_privacy(site_files):
@@ -233,7 +311,8 @@ def check_privacy(site_files):
                     "Expected a 96 × 96 PNG avatar")
             continue
         require(path.suffix in {".md", ".html", ".css", ".js", ".py", ".sh", ".yml", ".json"} or
-                path.name == ".gitignore", f"Unexpected source file type: {path.relative_to(ROOT)}")
+                path in {ROOT / ".gitignore", ROOT / "LICENSE"},
+                f"Unexpected source file type: {path.relative_to(ROOT)}")
         text = path.read_text(encoding="utf-8")
         require(not SECRET.search(text), f"Potential credential in {path.relative_to(ROOT)}")
         if path in output_paths:
