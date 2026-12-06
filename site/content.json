@@ -17,30 +17,34 @@
       "intro": "I build reproducible infrastructure and software delivery workflows. My work spans automation, data platform operations, and independent engineering projects that make reliability and delivery decisions visible.",
       "explore": "Explore featured projects",
       "diagram": "Engineering focus",
-      "platform": "Platform engineering",
-      "delivery": "Software delivery",
+      "platform": "Platform Engineering:",
+      "delivery": "Software Delivery:",
       "platformSteps": [
         "Infrastructure",
-        "GitOps",
+        "Automation",
         "Reliability"
       ],
       "deliverySteps": [
         "Specification",
         "Verification",
-        "Approval"
+        "Governance"
       ],
       "featuredIntro": "Two independent projects exploring how platforms operate and how software changes earn approval.",
       "challenge": "Challenge",
       "approach": "Approach",
       "evidence": "Selected evidence",
-      "evidenceLink": "Read the validation record",
-      "website": "Project website",
+      "evidenceLink": "View Validation Record",
+      "website": "Explore Project",
       "source": "GitHub source",
+      "projectRepository": "GitHub Repository",
       "outcomes": "Selected professional outcomes",
       "minutes": "min",
       "fromTo": "→",
       "reduction": "time reduction",
       "capabilitiesTitle": "Engineering capabilities",
+      "capabilitiesIntro": "Tools and practices from professional roles and independent engineering projects.",
+      "capabilityStack": "Technical Stack",
+      "engineeringPractices": "Engineering Practices",
       "philosophyTitle": "Engineering through evolution, not accumulation.",
       "principles": "I favor declarative configuration and small, reproducible changes that keep systems maintainable. I test reliability against explicit scenarios, record trade-offs, and keep approval with the people accountable for the outcome.",
       "archiveTitle": "Selected engineering archive",
@@ -71,30 +75,34 @@
       "intro": "我打造可重現的基礎設施與軟體交付流程。我的工作涵蓋自動化、資料平台維運，以及驗證可靠性、留下交付決策依據的獨立工程專案。",
       "explore": "探索主打專案",
       "diagram": "工程重點",
-      "platform": "平台工程",
-      "delivery": "軟體交付",
+      "platform": "平台工程：",
+      "delivery": "軟體交付：",
       "platformSteps": [
         "基礎設施",
-        "GitOps",
+        "自動化",
         "可靠性"
       ],
       "deliverySteps": [
         "規格",
         "驗證",
-        "核准"
+        "治理"
       ],
       "featuredIntro": "兩個獨立專案，分別探討平台如何運作，以及軟體變更如何透過驗證與審查取得核准。",
       "challenge": "工程挑戰",
       "approach": "技術做法",
       "evidence": "驗證實證",
       "evidenceLink": "查看驗證紀錄",
-      "website": "專案網站",
+      "website": "探索專案網站",
       "source": "GitHub 原始碼",
+      "projectRepository": "GitHub 原始碼",
       "outcomes": "精選專業成果",
       "minutes": "分鐘",
       "fromTo": "降至",
       "reduction": "耗時縮短",
       "capabilitiesTitle": "工程能力",
+      "capabilitiesIntro": "以下工具與實務涵蓋專業經歷及獨立工程專案。",
+      "capabilityStack": "技術堆疊",
+      "engineeringPractices": "工程實務",
       "philosophyTitle": "以持續演進推進工程，避免複雜度堆疊。",
       "principles": "我偏好宣告式設定與小幅、可重現的變更，讓系統易於維護。我以明確情境驗證可靠性，記錄工程取捨，並由對結果負責的人保留核准權。",
       "archiveTitle": "歷年工程專案選集",
@@ -198,63 +206,152 @@
   "capabilities": [
     {
       "name": {
-        "en": "Platform architecture",
-        "zh-TW": "平台架構"
+        "en": "Platform Engineering",
+        "zh-TW": "平台工程"
       },
       "description": {
         "en": "Define platform boundaries, Kubernetes topology, and operating responsibilities.",
         "zh-TW": "界定平台邊界、Kubernetes 拓撲與維運責任。"
-      }
+      },
+      "stack": [
+        "Kubernetes",
+        "K3s",
+        "Helm",
+        "Argo CD"
+      ],
+      "practices": [
+        "GitOps",
+        "Cluster Operations",
+        "Platform Governance",
+        "Platform Automation",
+        "Workload Scheduling",
+        "Cluster Bootstrap",
+        "Node Lifecycle Management",
+        "ApplicationSet"
+      ]
     },
     {
       "name": {
-        "en": "Infrastructure engineering",
+        "en": "Infrastructure Engineering",
         "zh-TW": "基礎設施工程"
       },
       "description": {
         "en": "Use declarative provisioning and configuration to make environments reproducible.",
         "zh-TW": "以宣告式佈建與組態管理，讓環境可重現。"
-      }
+      },
+      "stack": [
+        "Terraform",
+        "Ansible",
+        "Linux",
+        "WSL2"
+      ],
+      "practices": [
+        "Infrastructure as Code",
+        "Declarative Infrastructure",
+        "Infrastructure Standardization",
+        "Configuration Management",
+        "Idempotent Automation",
+        "Environment Provisioning"
+      ]
     },
     {
       "name": {
-        "en": "DevOps & software delivery",
-        "zh-TW": "DevOps 與軟體交付"
+        "en": "DevOps & Delivery",
+        "zh-TW": "DevOps 與交付"
       },
       "description": {
         "en": "Build repeatable CI/CD and GitOps workflows with review and rollback points.",
         "zh-TW": "建立可重複執行的 CI/CD 與 GitOps 流程，保留審查與復原節點。"
-      }
+      },
+      "stack": [
+        "Docker",
+        "GitLab CI/CD",
+        "Jenkins CI/CD",
+        "Git",
+        "Bash",
+        "GitHub Actions"
+      ],
+      "practices": [
+        "Continuous Integration",
+        "Continuous Delivery",
+        "Deployment Automation",
+        "Release Management",
+        "GitOps Delivery"
+      ]
     },
     {
       "name": {
-        "en": "Observability & reliability",
+        "en": "Observability & Reliability",
         "zh-TW": "可觀測性與可靠性"
       },
       "description": {
         "en": "Use telemetry and scoped recovery scenarios to assess platform behavior.",
         "zh-TW": "運用遙測資料及明確界定的復原情境，評估平台行為。"
-      }
+      },
+      "stack": [
+        "Prometheus",
+        "Grafana",
+        "Loki",
+        "Tempo",
+        "ELK"
+      ],
+      "practices": [
+        "Monitoring",
+        "Logging",
+        "Distributed Tracing",
+        "Incident Response",
+        "Fault Injection",
+        "Service Recovery"
+      ]
     },
     {
       "name": {
-        "en": "Data platform engineering",
-        "zh-TW": "資料平台工程"
+        "en": "Data Platform",
+        "zh-TW": "資料平台"
       },
       "description": {
         "en": "Automate data workflows and support their day-to-day operation.",
         "zh-TW": "自動化資料工作流程，並支援日常維運。"
-      }
+      },
+      "stack": [
+        "Apache Airflow",
+        "PostgreSQL",
+        "Oracle",
+        "Microsoft SQL Server",
+        "MinIO",
+        "DuckDB"
+      ],
+      "practices": [
+        "ETL",
+        "Data Pipelines",
+        "Workflow Orchestration",
+        "Streaming Processing"
+      ]
     },
     {
       "name": {
-        "en": "Software engineering & governance",
-        "zh-TW": "軟體工程與治理"
+        "en": "Software Engineering",
+        "zh-TW": "軟體工程"
       },
       "description": {
         "en": "Translate rules into specifications, tests, and evidence for human review.",
         "zh-TW": "把業務規則轉化為規格、測試與實證，供人工審查。"
-      }
+      },
+      "stack": [
+        "Python",
+        "SQL",
+        "C#",
+        "ASP.NET Core",
+        "xUnit"
+      ],
+      "practices": [
+        "Automation Frameworks",
+        "Reusable Components",
+        "Spec-Driven Development (SDD)",
+        "Domain-Driven Design (DDD)",
+        "Test-Driven Development (TDD)",
+        "Agentic Coding"
+      ]
     }
   ],
   "experience": [

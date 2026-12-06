@@ -13,7 +13,7 @@ bash scripts/validate-site.sh --links
 python3 -m http.server 8756 --bind 127.0.0.1 --directory dist
 ```
 
-Open [English](http://127.0.0.1:8000/) or [Traditional Chinese](http://127.0.0.1:8000/zh-TW/). Use the HTTP server so relative assets and the content security policy behave as they do on the published site. The build emits two HTML routes, one stylesheet, two scripts and a shared avatar and favicon PNG in dist. The external check requires HTTPS access. The build has no package installation step.
+Open [English](http://127.0.0.1:8756/) or [Traditional Chinese](http://127.0.0.1:8756/zh-TW/). Use the HTTP server so relative assets and the content security policy behave as they do on the published site. The build emits two HTML routes, one stylesheet, two scripts and a shared avatar and favicon PNG in dist. The external check requires HTTPS access. The build has no package installation step.
 
 ## Owner acceptance
 
@@ -44,5 +44,6 @@ For an Actions-to-Actions rollback, confirm the last known good full SHA is stil
 - [Requirements](specs/001-portfolio-rebuild/requirements.md), [design](specs/001-portfolio-rebuild/design.md) and [tasks](specs/001-portfolio-rebuild/tasks.md)
 - [UI enhancement requirements](specs/002-portfolio-ui-enhancement/requirements.md), [design](specs/002-portfolio-ui-enhancement/design.md) and [tasks](specs/002-portfolio-ui-enhancement/tasks.md)
 - [Professional experience requirements](specs/003-professional-experience/requirements.md), [design](specs/003-professional-experience/design.md) and [tasks](specs/003-professional-experience/tasks.md)
+- [Engineering presentation requirements](specs/004-engineering-presentation/requirements.md), [design](specs/004-engineering-presentation/design.md) and [tasks](specs/004-engineering-presentation/tasks.md)
 - [Architecture](docs/architecture.md), [content inventory](docs/content-inventory.md), [governance](docs/content-governance.md) and [decisions](docs/decision-log.md)
 - [Cleanup](docs/cleanup-report.md) and [validation and traceability](docs/validation-report.md)

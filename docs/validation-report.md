@@ -113,3 +113,23 @@ Generated HTML SHA-256:
 - `dist/zh-TW/index.html` — `ef1dc71e395cdb1c8b23d4ed81c54b0c684aed1294e7b834a9600c967e645ed4`
 
 Browser checks covered Chromium emulated viewports. Physical devices and other browser engines were outside the executed matrix. Human acceptance is pending for the uncommitted local candidate.
+
+## Engineering presentation validation
+
+Validated on 2026-12-06 (Asia/Taipei) against `39081ccbfb995a64c251abc6def56b0d195fe235` (`feat(portfolio): enhance professional experience and quantified outcomes`). Discovery confirmed clean `main` with no staged changes and a local tracking reference one commit behind. Validation covers the unstaged candidate, its three new specification files and the six generated artifacts.
+
+| Requirement | Acceptance | Implementation and evidence | Result |
+| --- | --- | --- | --- |
+| EP-01 | AC-01 | The shared renderer and hero CSS show two accent-colored U+00D7 connectors per track in 16 Chromium cases. Accessibility snapshots omit the glyphs and retain the three list items per track. Both locale strings match the brief. | PASS |
+| EP-02 | AC-02 | Both cards show the primary website and secondary repository buttons, with the supporting link inside the evidence description. Both locales retain the original destinations. The desktop and tablet primary buttons align, and Tab reaches all six featured links with visible focus below the sticky header. | PASS |
+| EP-03 | AC-03 | All six original bilingual summaries and both labeled tag lists render correctly. Shared terms produce identical tag membership. The [content inventory](content-inventory.md#engineering-capability-tags-2026-12-06-asiataipei) maps the tags to independent projects and approved professional scope. | PASS |
+| Shared | AC-04 | Chromium Headless Shell 159.0.8154.6 passed EN and ZH, Light and Dark, and 320/375/768/1440 CSS pixels. No horizontal overflow. The minimum measured contrast across the changed elements was 6.06:1 in Light and 8.69:1 in Dark. Theme persistence across reload and locale switches, keyboard-operated archive filtering, and both script-free routes passed. No browser errors or off-origin runtime requests were observed. | PASS |
+| Shared | AC-04–05 | `bash scripts/build-pages.sh`, `bash scripts/validate-site.sh` and `git diff --check` passed. The second build matched all six artifact hashes. HTML comparison against freshly rendered HEAD matched byte for byte outside the focus figure, featured section and capabilities section. The featured records, archive and contact data, JavaScript and shared PNG matched HEAD. The unchanged head markup and site validator cover the CSP and local-resource checks. | PASS |
+| EP-02, Shared | AC-02, AC-04 | `bash scripts/validate-site.sh --links` passed 25 destinations, including all featured project sites, repositories and evidence links. LinkedIn returned HTTP 999 to automated verification. | 25 PASS, 1 NOT EVALUATED |
+
+Generated HTML SHA-256:
+
+- `dist/index.html` — `407b6f2e775ca900243f82c85de24e49dd8309b7d50155d4a98541aac6467cf8`
+- `dist/zh-TW/index.html` — `3d2fb0df3430fedd48c9022dd3115c3ba22b64b78a5970d7f2eade634a5121d9`
+
+The local evidence directory `/tmp/portfolio-engineering-cc0GwG/` contains `results.txt`, `artifact-sha256.txt` and 12 PNG captures of the three affected components at representative locale, theme and width combinations. The browser checks used emulated viewports. Other browser engines, physical devices, screen reader behavior and independent project test execution are NOT EVALUATED. Human acceptance is pending.

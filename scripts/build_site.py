@@ -19,9 +19,9 @@ AVATAR = "assets/images/github-avatar.png"
 ASSETS = (STYLESHEET, THEME_SCRIPT, SITE_SCRIPT, AVATAR)
 
 
-def project_link(url, label, name):
+def project_link(url, label, name, classes="text-link"):
     return (
-        f'<a class="text-link" href="{escape(url)}" aria-label="{label} · {name}">'
+        f'<a class="{classes}" href="{escape(url)}" aria-label="{label} · {name}">'
         f'{label} <span aria-hidden="true">↗</span></a>'
     )
 
@@ -32,8 +32,8 @@ def render_project(project, labels, locale, translate):
     website = project.get("localizedSite", {}).get(locale, project["site"])
     skills = "".join(f"<li>{escape(skill)}</li>" for skill in project["skills"][locale])
     evidence = project_link(project["evidenceUrl"], labels["evidenceLink"], name)
-    website_link = project_link(website, labels["website"], name)
-    source_link = project_link(project["repo"], labels["source"], name)
+    website_link = project_link(website, labels["website"], name, "button primary")
+    source_link = project_link(project["repo"], labels["projectRepository"], name, "button secondary")
     return f"""
         <article class="project-card" id="{project_id}" aria-labelledby="{project_id}-title">
           <header class="project-heading">
@@ -51,6 +51,22 @@ def render_project(project, labels, locale, translate):
             <ul class="tags" role="list">{skills}</ul>
           </div>
           <div class="project-links">{website_link}{source_link}</div>
+        </article>"""
+
+
+def render_capability(item, labels, translate):
+    stack = "".join(f"<li>{escape(tag)}</li>" for tag in item["stack"])
+    practices = "".join(f"<li>{escape(tag)}</li>" for tag in item["practices"])
+    return f"""
+        <article class="capability">
+          <h3>{translate(item["name"])}</h3>
+          <p>{translate(item["description"])}</p>
+          <dl class="capability-details">
+            <dt>{labels["capabilityStack"]}</dt>
+            <dd><ul class="tags capability-stack" role="list">{stack}</ul></dd>
+            <dt>{labels["engineeringPractices"]}</dt>
+            <dd><ul class="tags capability-practices" role="list">{practices}</ul></dd>
+          </dl>
         </article>"""
 
 
@@ -115,12 +131,15 @@ def render_page(template, data, locale):
         )
     tracks = []
     for track in ("platform", "delivery"):
-        steps = "".join(f"<li>{escape(step)}</li>" for step in data["labels"][locale][track + "Steps"])
+        connector = '<span class="track-connector" aria-hidden="true">×</span>'
+        steps = "".join(
+            f"<li>{connector if index else ''}{escape(step)}</li>"
+            for index, step in enumerate(data["labels"][locale][track + "Steps"])
+        )
         tracks.append(f'<div class="track"><p>{labels[track]}</p><ol role="list">{steps}</ol></div>')
 
     capabilities = (
-        f'<article class="capability"><h3>{translate(item["name"])}</h3>'
-        f'<p>{translate(item["description"])}</p></article>'
+        render_capability(item, labels, translate)
         for item in data["capabilities"]
     )
     experience = (
