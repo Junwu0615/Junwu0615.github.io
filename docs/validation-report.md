@@ -91,3 +91,25 @@ Validated on 2026-12-06 (Asia/Taipei). Scope is the uncommitted validator and ev
 - PASS for AC-04. Both routes pass the identity check using parsed body text and the wordmark label. A duplicate standalone PC in a temporary generated artifact was rejected.
 - PASS for AC-07 in the owner-confirmed layout. An extra GitHub link inserted in the footer of a temporary artifact was rejected even though GitHub remained an approved outbound destination.
 - PASS for AC-16. Build and site validation passed. The optional link check passed for 25 destinations. LinkedIn returned HTTP 999 and is NOT EVALUATED for external reachability.
+
+
+## Professional experience validation
+
+Validation date: 2026-12-06 (Asia/Taipei). The local working tree is based on main at `0ba32dd192dd16e68dfa990a625dccb7e16a0eb9` with a clean starting tree and an equal local origin/main reference. The candidate changes the bilingual experience model, shared section rendering and styles, site validator, README, content records and [iteration 003 specifications](../specs/003-professional-experience/requirements.md).
+
+| Acceptance | Method and observation | Result |
+| --- | --- | --- |
+| PE-01, PE-03 | Reviewed the generated English and Traditional Chinese text against the owner brief and inventory. Both routes rendered the same three stages in career order, with actual titles, equivalent contributions and 6/7/7 stack entries. The content and artifact review found no employer or client names, internal identifiers or sensitive details in the changed content. | PASS |
+| PE-02, PE-03 | The validator found all five values in order in both routes. Reviewed 60 → 5 minutes (91.7%), 180 → 30 minutes (83.3%), TB-scale processing, 100+ enterprise DAG workflows and eight production automation systems. The scale and workflow descriptions match the owner-approved processing and operational scope. The figures are owner-provided and lack an approved independent public source. | PASS |
+| PE-04 | Chromium Headless Shell 159.0.8154.6 over loopback HTTP. All 16 combinations of two locales, Light and Dark and 320/375/768/1440 CSS pixels displayed three stages and five outcomes with no horizontal overflow. The timeline and outcomes stacked on narrow screens and appeared side by side at 768 and 1440 pixels. Section text contrast measured at least 6.06:1. Reviewed section captures at mobile and desktop sizes. | PASS |
+| PE-04 | Keyboard skip links and theme switching, persistence after reload and language changes, all six navigation links, and all archive filters passed in the browser matrix. Four JavaScript-disabled cases kept the content and archive visible. Theme switching worked with blocked storage in both locales. No browser errors or runtime requests outside loopback were observed. | PASS |
+| PE-04, PE-05 | Ran `bash scripts/build-pages.sh` and `bash scripts/validate-site.sh`. The validator passed routes, local links, anchors, bilingual parity, privacy and runtime-resource checks. The baseline validator had failed on the tracked LICENSE path. The updated validator admits the root LICENSE as text and scans it for secrets under the existing rules. | PASS |
+| PE-04, PE-05 | A second build produced byte-identical SHA-256 hashes for all six files. Both generated HTML documents matched the baseline byte for byte outside the Experience section. `git diff --check` passed. | PASS |
+| PE-05 | Ran `bash scripts/validate-site.sh --links`. Twenty-five destinations passed, including Cake. LinkedIn rejected automated validation with HTTP 999. | 25 PASS, 1 NOT EVALUATED |
+
+Generated HTML SHA-256:
+
+- `dist/index.html` — `cc5e1ad67d69c70479c50f8ba50596501a53d9000a4c82c4407e3de25b69a48b`
+- `dist/zh-TW/index.html` — `ef1dc71e395cdb1c8b23d4ed81c54b0c684aed1294e7b834a9600c967e645ed4`
+
+Browser checks covered Chromium emulated viewports. Physical devices and other browser engines were outside the executed matrix. Human acceptance is pending for the uncommitted local candidate.

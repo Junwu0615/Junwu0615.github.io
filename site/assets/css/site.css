@@ -190,9 +190,11 @@ h3 { font-size: 1.1rem; line-height: 1.32; }
 .capability p, .archive-card p { margin-top: .42rem; color: var(--text-muted); }
 .experience-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: start; gap: clamp(1rem, 5vw, 4rem); margin-top: 1.8rem; }
 .experience-list { margin: 0; padding: 0 0 0 1.55rem; border-left: 1px solid var(--border); list-style: none; }
-.experience-list li { position: relative; padding-block: .35rem 1.3rem; }
-.experience-list li::before { position: absolute; top: .66rem; left: -1.86rem; content: ""; width: .55rem; height: .55rem; background: var(--accent); border-radius: 50%; }
-.experience-list p { margin-top: .3rem; color: var(--text-muted); }
+.experience-stage { position: relative; padding-block: .35rem 1.3rem; }
+.experience-stage::before { position: absolute; top: .66rem; left: -1.86rem; content: ""; width: .55rem; height: .55rem; background: var(--accent); border-radius: 50%; }
+.experience-stage p { margin-top: .4rem; color: var(--text-muted); }
+.experience-stage .experience-role { color: var(--accent); font-weight: 690; }
+.experience-stage .experience-stack { margin-block: .65rem .28rem; font-size: .85rem; font-weight: 650; }
 .outcome-panel { background: var(--surface-muted); border: 1px solid var(--border); border-radius: .55rem; padding: 1.25rem; }
 .metrics li { padding-top: .75rem; }
 .metrics li + li { margin-top: .75rem; border-top: 1px solid var(--border); }

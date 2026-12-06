@@ -38,9 +38,8 @@
       "source": "GitHub source",
       "outcomes": "Selected professional outcomes",
       "minutes": "min",
-      "fromTo": "to",
-      "reduction": "reduction",
-      "experienceIntro": "Three stages of professional engineering work.",
+      "fromTo": "→",
+      "reduction": "time reduction",
       "capabilitiesTitle": "Engineering capabilities",
       "philosophyTitle": "Engineering through evolution, not accumulation.",
       "principles": "I favor declarative configuration and small, reproducible changes that keep systems maintainable. I test reliability against explicit scenarios, record trade-offs, and keep approval with the people accountable for the outcome.",
@@ -48,10 +47,12 @@
       "archiveIntro": "Independent implementations and experiments across infrastructure, backend, data, and applied AI.",
       "filter": "Filter archive by domain",
       "result": "{count} projects shown",
-      "contactIntro": "Explore my public engineering work and connect with me on these professional platforms.",
+      "contactIntro": "Connect with me on these professional platforms.",
       "themeToDark": "Switch to dark theme",
       "themeToLight": "Switch to light theme",
-      "back": "Back to top"
+      "back": "Back to top",
+      "experienceTitle": "Professional experience",
+      "technicalStack": "Technical stack"
     },
     "zh-TW": {
       "title": "PC (Junwu0615) — 平台工程與軟體交付",
@@ -89,11 +90,10 @@
       "evidenceLink": "查看驗證紀錄",
       "website": "專案網站",
       "source": "GitHub 原始碼",
-      "outcomes": "專業工作成果",
+      "outcomes": "精選專業成果",
       "minutes": "分鐘",
       "fromTo": "降至",
-      "reduction": "縮短",
-      "experienceIntro": "三個階段的專業工程經歷。",
+      "reduction": "耗時縮短",
       "capabilitiesTitle": "工程能力",
       "philosophyTitle": "以持續演進推進工程，避免複雜度堆疊。",
       "principles": "我偏好宣告式設定與小幅、可重現的變更，讓系統易於維護。我以明確情境驗證可靠性，記錄工程取捨，並由對結果負責的人保留核准權。",
@@ -101,10 +101,12 @@
       "archiveIntro": "涵蓋基礎設施、後端、資料工程和應用 AI 的獨立實作與實驗。",
       "filter": "依工程領域篩選專案",
       "result": "顯示 {count} 個專案",
-      "contactIntro": "歡迎透過以下專業平台瀏覽我的公開工程成果，或與我聯絡。",
+      "contactIntro": "歡迎透過以下專業平台與我聯絡。",
       "themeToDark": "切換至深色主題",
       "themeToLight": "切換至淺色主題",
-      "back": "回到頁首"
+      "back": "回到頁首",
+      "experienceTitle": "專業經歷",
+      "technicalStack": "技術堆疊"
     }
   },
   "contacts": {
@@ -257,33 +259,103 @@
   ],
   "experience": [
     {
-      "name": {
-        "en": "Data automation & operational reliability",
+      "focus": {
+        "en": "Data Automation & Operational Reliability",
         "zh-TW": "資料自動化與維運可靠性"
       },
-      "description": {
-        "en": "Developed automated ETL and web crawling systems to support recurring data operations.",
-        "zh-TW": "開發自動化 ETL 與網頁爬取系統，支援例行資料作業。"
+      "title": {
+        "en": "Data Scientist",
+        "zh-TW": "資料科學家"
+      },
+      "contribution": {
+        "en": "Designed and deployed automated ETL and data acquisition systems with retry mechanisms, structured logging, real-time alerting, and failure recovery. Standardized development and deployment environments through Docker containerization.",
+        "zh-TW": "設計並部署自動化 ETL 與資料擷取系統，納入重試機制、結構化日誌、即時告警及故障復原。透過 Docker 容器化將開發與部署環境標準化。"
+      },
+      "stack": {
+        "en": [
+          "Python",
+          "SQL Server",
+          "Docker",
+          "ETL",
+          "Web Crawling",
+          "Machine Learning"
+        ],
+        "zh-TW": [
+          "Python",
+          "SQL Server",
+          "Docker",
+          "ETL",
+          "網頁爬取",
+          "機器學習"
+        ]
       }
     },
     {
-      "name": {
-        "en": "Full-stack development & CI/CD",
-        "zh-TW": "全端開發與 CI/CD"
+      "focus": {
+        "en": "Full-Stack Development & Infrastructure Automation",
+        "zh-TW": "全端開發與基礎設施自動化"
       },
-      "description": {
-        "en": "Worked across application development, infrastructure automation and delivery workflows.",
-        "zh-TW": "參與應用程式開發、基礎設施自動化與交付流程。"
+      "title": {
+        "en": "Full Stack Engineer",
+        "zh-TW": "全端工程師"
+      },
+      "contribution": {
+        "en": "Led the adoption of GitLab CI/CD and automated delivery workflows, transforming manual deployments into standardized engineering processes. Built real-time data pipelines, monitoring dashboards, and infrastructure management tooling to improve delivery efficiency and operational visibility.",
+        "zh-TW": "主導導入 GitLab CI/CD 與自動化交付流程，將手動部署轉為標準化工程流程。建立即時資料管線、監控儀表板及基礎設施管理工具，提升交付效率與維運可視性。"
+      },
+      "stack": {
+        "en": [
+          "Docker",
+          "GitLab CI/CD",
+          "FastAPI",
+          "InfluxDB",
+          "Grafana",
+          "Python",
+          "JavaScript"
+        ],
+        "zh-TW": [
+          "Docker",
+          "GitLab CI/CD",
+          "FastAPI",
+          "InfluxDB",
+          "Grafana",
+          "Python",
+          "JavaScript"
+        ]
       }
     },
     {
-      "name": {
-        "en": "Enterprise data platform operations",
-        "zh-TW": "企業資料平台維運"
+      "focus": {
+        "en": "Enterprise Data Platform Engineering & Governance",
+        "zh-TW": "企業資料平台工程與治理"
       },
-      "description": {
-        "en": "Supported platform operations, standardized workflows and automated engineering tasks.",
-        "zh-TW": "支援平台維運、推動流程標準化，並將工程作業自動化。"
+      "title": {
+        "en": "Data Platform Engineer",
+        "zh-TW": "資料平台工程師"
+      },
+      "contribution": {
+        "en": "Rearchitected large-scale data processing workflows using object storage and streaming processing. Contributed to enterprise workflow lifecycle management, platform migration, and idempotent development standardization while designing reusable automation components to improve maintainability and operational reliability.",
+        "zh-TW": "以物件儲存與串流處理重新設計大型資料處理流程。參與企業工作流程的生命週期管理、平台移轉及冪等開發規範的標準化，並設計可重用的自動化元件，提升可維護性與維運可靠性。"
+      },
+      "stack": {
+        "en": [
+          "MinIO",
+          "DuckDB",
+          "Streaming",
+          "Apache Airflow",
+          "SQL",
+          "Oracle",
+          "Linux"
+        ],
+        "zh-TW": [
+          "MinIO",
+          "DuckDB",
+          "串流處理",
+          "Apache Airflow",
+          "SQL",
+          "Oracle",
+          "Linux"
+        ]
       }
     }
   ],
@@ -307,15 +379,42 @@
       }
     },
     {
+      "id": "processing-scale",
+      "scale": {
+        "en": "TB-scale",
+        "zh-TW": "TB 級"
+      },
+      "name": {
+        "en": "Large-scale data processing",
+        "zh-TW": "大型資料處理"
+      },
+      "note": {
+        "en": "Object storage and streaming architecture",
+        "zh-TW": "物件儲存與串流架構"
+      }
+    },
+    {
+      "id": "enterprise-dags",
+      "count": "100+",
+      "name": {
+        "en": "Enterprise DAG workflows",
+        "zh-TW": "企業級 DAG 工作流程"
+      },
+      "note": {
+        "en": "Lifecycle management and execution optimization",
+        "zh-TW": "生命週期管理與執行最佳化"
+      }
+    },
+    {
       "id": "data-systems",
       "count": 8,
       "name": {
-        "en": "Automated ETL and crawling systems",
-        "zh-TW": "自動化 ETL 與網頁爬取系統"
+        "en": "Production automation systems",
+        "zh-TW": "正式環境自動化系統"
       },
       "note": {
-        "en": "Developed and deployed",
-        "zh-TW": "完成開發與部署"
+        "en": "ETL, data acquisition and failure recovery",
+        "zh-TW": "ETL、資料擷取與故障復原"
       }
     }
   ],

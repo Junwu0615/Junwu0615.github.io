@@ -54,17 +54,29 @@ def render_project(project, labels, locale, translate):
         </article>"""
 
 
+def render_experience(stage, labels, locale, translate):
+    stack = "".join(f"<li>{escape(technology)}</li>" for technology in stage["stack"][locale])
+    return f"""
+          <li class="experience-stage">
+            <h3>{translate(stage["focus"])}</h3>
+            <p class="experience-role">{translate(stage["title"])}</p>
+            <p>{translate(stage["contribution"])}</p>
+            <p class="experience-stack">{labels["technicalStack"]}</p>
+            <ul class="tags" role="list">{stack}</ul>
+          </li>"""
+
+
 def render_metric(metric, labels, locale, translate):
-    if "count" in metric:
-        value = str(metric["count"])
-        note = translate(metric["note"])
-    else:
+    if "before" in metric:
         before, after = metric["before"], metric["after"]
         value = f"{before} {labels['fromTo']} {after} {labels['minutes']}"
         reduction = (before - after) / before
-        note = f"~{reduction:.1%} {labels['reduction']}"
+        note = f"{reduction:.1%} {labels['reduction']}"
         if locale == "zh-TW":
-            note = f"約{labels['reduction']} {reduction:.1%}"
+            note = f"{labels['reduction']} {reduction:.1%}"
+    else:
+        value = translate(metric["scale"]) if "scale" in metric else escape(str(metric["count"]))
+        note = translate(metric["note"])
     return f"""
               <li data-metric="{escape(metric["id"])}">
                 <div class="metric-value">{value}</div>
@@ -112,8 +124,7 @@ def render_page(template, data, locale):
         for item in data["capabilities"]
     )
     experience = (
-        f'<li class="experience-stage"><h3>{translate(item["name"])}</h3>'
-        f'<p>{translate(item["description"])}</p></li>'
+        render_experience(item, labels, locale, translate)
         for item in data["experience"]
     )
     buttons = (

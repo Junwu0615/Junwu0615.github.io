@@ -5,6 +5,7 @@ import concurrent.futures
 import json
 import re
 import subprocess
+from html import unescape
 from html.parser import HTMLParser
 from urllib.error import HTTPError
 from pathlib import Path
@@ -174,12 +175,16 @@ def check_content(pages, outbound, data):
     repositories = {project["repo"] for project in data["featured"]}
     evidence = {project["evidenceUrl"] for project in data["featured"]}
     archive_urls = {project["url"] for project in data["archive"]}
-    expected_metrics = [("release-prep", 60, 5), ("deployment", 180, 30), ("data-systems", 8, None)]
+    approved_scale = {"en": "TB-scale", "zh-TW": "TB 級"}
+    expected_metrics = [
+        ("release-prep", 60, 5), ("deployment", 180, 30), ("processing-scale", approved_scale, None),
+        ("enterprise-dags", "100+", None), ("data-systems", 8, None),
+    ]
     actual_metrics = [
-        (metric["id"], metric.get("before", metric.get("count")), metric.get("after"))
+        (metric["id"], metric.get("before", metric.get("count", metric.get("scale"))), metric.get("after"))
         for metric in data["metrics"]
     ]
-    require(actual_metrics == expected_metrics, "Professional outcomes differ from approved baseline")
+    require(actual_metrics == expected_metrics, "Professional outcomes differ from approved scope")
     en, zh = (pages[PAGES[code]] for code in ROUTES)
     require(en.tags and [(tag, a.get("id")) for tag, a in en.tags] ==
             [(tag, a.get("id")) for tag, a in zh.tags], "Locale structure differs")
@@ -198,8 +203,15 @@ def check_content(pages, outbound, data):
         require(len(page.matching("article", **{"class": "capability"})) == 6, "Expected six capabilities")
         require(len(page.matching("ol", **{"class": "experience-list"})) == 1, "Missing experience list")
         text = (DIST / PAGES[locale]).read_text(encoding="utf-8")
-        require(len(page.matching("li", **{"class": "experience-stage"})) == 3,
-                "Expected three experience stages")
+        stages = re.findall(r'<li class="experience-stage">(.*?)</ul>\s*</li>', text, re.S)
+        require(len(stages) == len(data["experience"]) == 3, "Expected three experience stages")
+        for stage, markup, stack_size in zip(data["experience"], stages, (6, 7, 7)):
+            blocks = [unescape(value) for value in re.findall(r'<(?:h3|p|li)[^>]*>([^<]+)<', markup)]
+            stack = stage["stack"][locale]
+            require(len(stack) == stack_size and blocks == [
+                stage["focus"][locale], stage["title"][locale], stage["contribution"][locale],
+                data["labels"][locale]["technicalStack"], *stack,
+            ], f"Experience fields differ in {locale}")
         identity = data["labels"][locale]["identity"]
         require("".join(page.wordmark_text).strip() == identity and page.body_text.count(identity) == 1,
                 "Expected one visible identity in the wordmark")
@@ -211,9 +223,14 @@ def check_content(pages, outbound, data):
                 "Missing localized theme action")
         minute = data["labels"][locale]["minutes"]
         direction = data["labels"][locale]["fromTo"]
-        for _, before, after in expected_metrics[:2]:
-            require(f"{before} {direction} {after} {minute}" in text, "Missing displayed minutes")
-        require(all(value in text for value in ("91.7%", "83.3%", '>8</div>')), "Missing displayed outcomes")
+        expected_values = [f"{before} {direction} {after} {minute}" for _, before, after in expected_metrics[:2]]
+        expected_values.extend((approved_scale[locale], "100+", "8"))
+        values = re.findall(r'<div class="metric-value">([^<]+)</div>', text)
+        require(values == expected_values, f"Displayed outcome values differ in {locale}")
+        notes = re.findall(r'<div class="metric-note">([^<]+)</div>', text)
+        require(len(notes) == len(expected_metrics) and "91.7%" in notes[0] and "83.3%" in notes[1] and
+                [unescape(note) for note in notes[2:]] == [metric["note"][locale] for metric in data["metrics"][2:]],
+                f"Displayed outcome notes differ in {locale}")
         require(re.search(r'>EN</a><span aria-hidden="true">/</span><a [^>]+>ZH</a>', text),
                 "Expected EN / ZH labels")
     return sites | set().union(*outbound.values())
@@ -233,7 +250,8 @@ def check_privacy(site_files):
                     "Expected a 96 × 96 PNG avatar")
             continue
         require(path.suffix in {".md", ".html", ".css", ".js", ".py", ".sh", ".yml", ".json"} or
-                path.name == ".gitignore", f"Unexpected source file type: {path.relative_to(ROOT)}")
+                path in {ROOT / ".gitignore", ROOT / "LICENSE"},
+                f"Unexpected source file type: {path.relative_to(ROOT)}")
         text = path.read_text(encoding="utf-8")
         require(not SECRET.search(text), f"Potential credential in {path.relative_to(ROOT)}")
         if path in output_paths:

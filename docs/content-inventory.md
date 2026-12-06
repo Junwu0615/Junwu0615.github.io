@@ -6,6 +6,20 @@ Public evidence was inspected during the rebuild and the owner-approved archive 
 
 The brief establishes identity, positioning and three anonymous role stages. It authorizes release preparation from 60 to 5 minutes (91.7%), deployment execution from 180 to 30 minutes (83.3%), and eight developed and deployed ETL and crawling systems. These owner-provided figures have no approved public source artifact. The calculation is (before − after) / before. No operational scope, guarantee, organization or baseline method is inferred. The owner also approved the public platforms listed below. Education remains omitted.
 
+### Professional experience enhancement (2026-12-06, Asia/Taipei)
+
+The owner’s Professional Experience & Outcomes Enhancement brief is the source for the three titles, contributions and stacks in [the bilingual content model](../site/content.json), and for the two added outcomes. See the [iteration requirements](../specs/003-professional-experience/requirements.md) and [validation](validation-report.md#professional-experience-validation).
+
+| Claim | Approved public scope |
+| --- | --- |
+| Data Scientist | ETL and data acquisition with retries, structured logging, real-time alerting and failure recovery. Docker standardization for development and deployment. |
+| Full Stack Engineer | Led GitLab CI/CD and automated delivery adoption. Built real-time pipelines, dashboards and infrastructure management tooling. |
+| Data Platform Engineer | Redesigned processing with object storage and streaming. Contributed to lifecycle management, platform migration and idempotent development standards, and designed reusable automation components. |
+| TB-scale processing | Data volume scale for the object storage and streaming architecture. Measured performance and exact volume are outside the approved scope. |
+| 100+ enterprise DAG workflows | Lifecycle management and execution optimization scope. Individual authorship and exact counts are outside the approved scope. |
+
+The original delivery and automation figures remain owner-provided. Employer and client identities, internal identifiers and implementation details remain private.
+
 ## Public identity and contact channels
 
 | Item | Source and verification (2026-12-06, Asia/Taipei) |
