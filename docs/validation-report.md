@@ -165,3 +165,14 @@ On 2026-12-06 (Asia/Taipei), the owner accepted the current bilingual site and e
 | Privacy and outgoing history | Repository-local and effective author and committer emails use the approved GitHub noreply identity. The outgoing feature revisions used that identity and their tracked snapshots and commit messages passed credential pattern checks. The prior private-identity commit identified in the UI validation history is outside the candidate's ancestry. The configured origin fetch and push URLs match the credential-free repository URL. Earlier credential rotation was not independently verified. | PASS for tested candidate scope; historical rotation NOT EVALUATED |
 
 The [release procedure](release-readiness.md) records the observed Pages source, approval boundary and proposed integration, deployment and rollback. Local browser results, screenshots and artifact hashes are in `/tmp/portfolio-polish-lt8cb1aq/`. Other browser engines, physical devices, screen reader behavior, full WCAG conformance, and independent re-execution of the featured projects' tests remain NOT EVALUATED. No separate tracked AI session records were found.
+
+## Social image validation
+
+Validated on 2026-12-10 (Asia/Taipei) against local working-tree changes to the validator and this record, based on `d928a3b91435a4ea1fdc092b8def3747b84562b0`. The cover was already part of the build. Before the fix, build passed and validation rejected `site/assets/images/og-cover.png` as an unexpected file type.
+
+| Requirements | Observed evidence | Status |
+| --- | --- | --- |
+| [AC-01](../specs/001-portfolio-rebuild/requirements.md) | The local validator confirmed one `og:image`, `og:image:type`, and `twitter:image` with the expected same-origin cover URL and PNG type on each route. A temporary copy missing `twitter:image` failed validation for each locale. | PASS for image metadata |
+| [AC-06 and AC-07](../specs/001-portfolio-rebuild/requirements.md) | `bash scripts/build-pages.sh` and `bash scripts/validate-site.sh` passed. The generated 1734 × 907 cover matched its source byte for byte. Temporary copies with a modified output and a truncated source were both rejected. The text privacy scan and the 96 × 96 avatar check passed. | PASS for the local artifact checks |
+
+PNG checks cover the header, dimensions, end marker, and byte equality. Full image decoding, external link reachability, deployed asset availability, and rendered social previews were not evaluated. The Traditional Chinese route still declares the English homepage and `en_US` in `og:url` and `og:locale`.

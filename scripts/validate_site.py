@@ -7,13 +7,13 @@ import re
 import subprocess
 from html import unescape
 from html.parser import HTMLParser
-from urllib.error import HTTPError
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
 from struct import unpack
+from urllib.error import HTTPError
+from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
-from build_site import ASSETS, AVATAR, DIST, NAV, ORIGIN, ROOT, ROUTES, SITE_SCRIPT, STYLESHEET, THEME_SCRIPT
+from build_site import ASSETS, AVATAR, DIST, NAV, OG_COVER, ORIGIN, ROOT, ROUTES, SITE, SITE_SCRIPT, STYLESHEET, THEME_SCRIPT
 
 PAGES = {"en": "index.html", "zh-TW": "zh-TW/index.html"}
 ALTERNATES = {**{code: ORIGIN + route for code, route in ROUTES.items()}, "x-default": ORIGIN}
@@ -147,6 +147,13 @@ def check_page(page, locale, pages, site_files):
     require(page.matching("a")[0].get("href") == "#main", "First link must skip to main")
     canonical = [attrs["href"] for attrs in page.matching("link", rel="canonical")]
     require(canonical == [ORIGIN + route], f"Incorrect canonical in {route}")
+    for attribute, name, expected in (
+        ("property", "og:image", ORIGIN + OG_COVER),
+        ("property", "og:image:type", "image/png"),
+        ("name", "twitter:image", ORIGIN + OG_COVER),
+    ):
+        values = [meta.get("content") for meta in page.matching("meta", **{attribute: name})]
+        require(values == [expected], f"Incorrect {name} in {locale}")
     alternates = page.matching("link", rel="alternate")
     require(len(alternates) == 3 and {a["hreflang"]: a["href"] for a in alternates} == ALTERNATES,
             f"Incorrect alternates in {route}")
@@ -298,18 +305,26 @@ def check_polish(page, text, data, locale):
 
 
 def check_privacy(site_files):
+    image_paths = set()
+    for asset in (AVATAR, OG_COVER):
+        source, output = SITE / asset, DIST / asset
+        image = source.read_bytes()
+        require(len(image) >= 45 and
+                image[:16] == bytes.fromhex("89504e470d0a1a0a0000000d49484452") and
+                image.endswith(bytes.fromhex("0000000049454e44ae426082")), f"Invalid PNG: {asset}")
+        width, height = unpack(">II", image[16:24])
+        require(0 < width < 2**31 and 0 < height < 2**31, f"Invalid PNG dimensions: {asset}")
+        if asset == AVATAR:
+            require((width, height) == (96, 96), "Expected a 96 × 96 PNG avatar")
+        require(output.read_bytes() == image, f"Generated image differs from the source: {asset}")
+        image_paths.update((source, output))
+
     output_paths = [DIST / name for name in sorted(site_files)]
     filenames = subprocess.check_output([
         "git", "-C", str(ROOT), "ls-files", "--cached", "--others", "--exclude-standard", "-z"
     ]).decode().split("\0")
     tracked_or_new = [ROOT / name for name in filenames if name and (ROOT / name).is_file()]
-    for path in set(output_paths + tracked_or_new):
-        if path in {DIST / AVATAR, ROOT / "site" / AVATAR}:
-            image = path.read_bytes()
-            require(image[:16] == bytes.fromhex("89504e470d0a1a0a0000000d49484452") and
-                    len(image) >= 24 and unpack(">II", image[16:24]) == (96, 96),
-                    "Expected a 96 × 96 PNG avatar")
-            continue
+    for path in set(output_paths + tracked_or_new) - image_paths:
         require(path.suffix in {".md", ".html", ".css", ".js", ".py", ".sh", ".yml", ".json"} or
                 path in {ROOT / ".gitignore", ROOT / "LICENSE"},
                 f"Unexpected source file type: {path.relative_to(ROOT)}")
@@ -320,8 +335,6 @@ def check_privacy(site_files):
     require(not REMOTE_CSS.search((DIST / STYLESHEET).read_text()), "Unexpected CSS resource")
     for script in (THEME_SCRIPT, SITE_SCRIPT):
         require(not REMOTE_JS.search((DIST / script).read_text()), "Unexpected JavaScript network API")
-    require((DIST / AVATAR).read_bytes() == (ROOT / "site" / AVATAR).read_bytes(),
-            "Generated avatar differs from the source")
 
 
 def check_remote(url):
@@ -366,7 +379,8 @@ def main():
     data = json.loads((ROOT / "site/content.json").read_text(encoding="utf-8"))
     links = check_content(pages, outbound, data)
     check_privacy(files)
-    print("PASS: artifact scope, routes, local links, anchors, parity, privacy and runtime resources")
+    print("PASS: artifact scope, routes, local links, anchors, parity, social image metadata, "
+          "privacy and runtime resources")
     if args.links:
         with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
             for result in executor.map(check_remote, sorted(links)):
