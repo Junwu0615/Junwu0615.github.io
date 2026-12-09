@@ -16,7 +16,8 @@ STYLESHEET = "assets/css/site.css"
 THEME_SCRIPT = "assets/js/theme.js"
 SITE_SCRIPT = "assets/js/site.js"
 AVATAR = "assets/images/github-avatar.png"
-ASSETS = (STYLESHEET, THEME_SCRIPT, SITE_SCRIPT, AVATAR)
+OG_COVER = "assets/images/og-cover.png"
+ASSETS = (STYLESHEET, THEME_SCRIPT, SITE_SCRIPT, AVATAR, OG_COVER)
 
 
 def project_link(url, label, name, classes="text-link"):
